@@ -6,6 +6,12 @@ Aplikasi hasil migrasi dari website statis `website-smk.zip` (HTML/CSS/JS + `api
 > - Penjelasan teknis (framework, database, contoh kode): [`docs/PENJELASAN-TEKNIS-WEBSITE.md`](docs/PENJELASAN-TEKNIS-WEBSITE.md)
 > - Ringkasan teknis 1 halaman: [`docs/CHEAT-SHEET-TEKNIS.md`](docs/CHEAT-SHEET-TEKNIS.md)
 
+## Demo Online
+
+- URL: <http://smkalmadanigarut.great-site.net>
+- Hosting: InfinityFree (PHP 8.4, MySQL/MariaDB)
+- Status: HTTP sudah aktif. HTTPS menunggu pemasangan sertifikat SSL gratis dari panel hosting.
+
 ## Fitur
 
 - **Website publik**: beranda, tentang, program keahlian, berita (filter + pencarian + detail), galeri (filter + lightbox), ekstrakurikuler (detail), kontak (form tersimpan ke DB), dark mode, dan responsif.
