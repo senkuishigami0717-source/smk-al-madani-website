@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------------
+# Cadangan untuk shared hosting yang document root-nya tidak bisa diarahkan
+# ke folder public/. Jika document root sudah benar (langsung ke public/),
+# file ini tidak pernah dibaca oleh Apache dan tidak berpengaruh.
+#
+# Cara pakai: unggah seluruh proyek ke public_html, lalu file ini otomatis
+# meneruskan semua permintaan ke public/index.php.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Jangan pernah menyajikan file/folder sensitif secara langsung.
+    RewriteRule ^(\.env.*|\.git.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|README\.md)$ - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+
+    # Teruskan semua permintaan lain ke folder public.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>

@@ -1,0 +1,13 @@
+# ---------------------------------------------------------------------------
+# Folder upload: hanya boleh berisi gambar.
+# File skrip yang entah bagaimana ikut terunggah tidak boleh dieksekusi.
+# ---------------------------------------------------------------------------
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|phar|php3|php4|php5|php7|php8|phps|pl|py|cgi|sh|asp|aspx|jsp)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>

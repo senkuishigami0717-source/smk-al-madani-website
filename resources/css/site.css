@@ -1,0 +1,663 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Original Al-Madani design system, preserved verbatim inside the components layer. */
+@import "./site-original.css" layer(components);
+
+@theme {
+    --font-sans: "Segoe UI", Arial, sans-serif;
+
+    --color-brand-navy: #1a1a4b;
+    --color-brand-navy-dark: #141438;
+    --color-brand-orange: #f97316;
+    --color-brand-blue: #3b82f6;
+    --color-brand-green: #22c55e;
+    --color-brand-purple: #a855f7;
+    --color-brand-yellow: #eab308;
+
+    --shadow-brand-sm: 0 5px 20px rgb(0 0 0 / 0.06);
+    --shadow-brand-md: 0 10px 30px rgb(0 0 0 / 0.08);
+    --shadow-brand-lg: 0 15px 35px rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+
+    /* Rotated decorative layers can poke 1px past the viewport on narrow
+       phones, which makes the whole page pan sideways. */
+    html {
+        overflow-x: clip;
+    }
+}
+
+@layer components {
+    /* Small utilities used by the rewritten Blade markup. */
+    .skip-link {
+        position: fixed;
+        top: 0;
+        left: 16px;
+        z-index: 10000;
+        padding: 12px 18px;
+        border-radius: 0 0 12px 12px;
+        background: #f97316;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        transform: translateY(-120%);
+        transition: transform 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+        transform: translateY(0);
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+
+    .pagination-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .pagination-wrap nav {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .pagination-wrap a,
+    .pagination-wrap span {
+        min-width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        border-radius: 10px;
+        background: var(--bg-section);
+        border: 1px solid var(--border-color);
+        color: var(--text-body);
+        font-size: 13px;
+        font-weight: 700;
+        transition: 0.25s;
+    }
+
+    .pagination-wrap a:hover {
+        background: var(--bg-nav);
+        color: #fff;
+        border-color: var(--bg-nav);
+    }
+
+    .pagination-wrap .active {
+        background: var(--bg-nav);
+        color: #fff;
+        border-color: var(--bg-nav);
+    }
+
+    .pagination-wrap .disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    /* Navbar search keeps the original input look while allowing a submit form. */
+    .search-form {
+        display: flex;
+        align-items: center;
+        margin: 0;
+    }
+
+    .search-result-note {
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: -10px;
+    }
+
+    .search-result-note a {
+        color: var(--bg-nav);
+        font-weight: 700;
+    }
+
+    /* Contact form feedback */
+    .form-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 18px;
+    }
+
+    .form-alert.success {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+
+    .form-alert.error {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+
+    .hp-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .empty-state {
+        text-align: center;
+        width: 100%;
+        padding: 30px;
+        color: var(--text-muted);
+        grid-column: 1 / -1;
+    }
+
+    /* ---------------------------------------------------------------
+       Login screen — mirrors the original inline styles in login.html
+       --------------------------------------------------------------- */
+    body.login-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #1a1a4b 0%, #2d2d7a 100%);
+        padding: 20px;
+    }
+
+    .login-box {
+        background: white;
+        border-radius: 24px;
+        padding: 48px 40px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        position: relative;
+    }
+
+    .login-logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        background: white;
+        border-radius: 50%;
+        padding: 6px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .login-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 50%;
+    }
+
+    .login-box h1 {
+        text-align: center;
+        font-size: 22px;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 6px;
+    }
+
+    .login-box .subtitle {
+        text-align: center;
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 32px;
+    }
+
+    .login-box .form-group {
+        margin-bottom: 18px;
+    }
+
+    .login-box label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 8px;
+    }
+
+    .login-box input {
+        width: 100%;
+        padding: 14px 18px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        font-size: 14px;
+        outline: none;
+        font-family: inherit;
+        transition: 0.3s;
+    }
+
+    .login-box input:focus {
+        border-color: #f97316;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+
+    .login-btn {
+        width: 100%;
+        background: #f97316;
+        color: white;
+        border: none;
+        padding: 16px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 8px;
+    }
+
+    .login-btn:hover {
+        background: #ea580c;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+    }
+
+    .login-btn:disabled {
+        opacity: 0.7;
+        cursor: progress;
+        transform: none;
+    }
+
+    .login-footer {
+        text-align: center;
+        font-size: 13px;
+        color: #6b7280;
+        margin-top: 24px;
+    }
+
+    .login-footer a {
+        color: #f97316;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .error-msg {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .back-home {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.3s;
+    }
+
+    .back-home:hover {
+        color: white;
+    }
+}
+
+@layer components {
+    /* ============ MOBILE POLISH ============ */
+    @media (max-width: 768px) {
+        /* Keep anchored sections below the sticky navbar. */
+        [id] {
+            scroll-margin-top: 84px;
+        }
+
+        .navbar {
+            padding: 10px 16px;
+        }
+
+        .btn-theme {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-menu {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu {
+            padding: 0 24px;
+        }
+
+        .mobile-menu.open {
+            max-height: calc(100vh - 64px);
+            max-height: calc(100dvh - 64px);
+            overflow-y: auto;
+            padding: 16px 24px 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .mobile-menu a {
+            padding: 13px 0;
+        }
+
+        .mobile-menu .btn-theme {
+            width: 44px;
+            height: 44px;
+        }
+
+        .mobile-menu .btn-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+        }
+
+        .mobile-search {
+            display: flex;
+            margin-bottom: 8px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mobile-search input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .mobile-search input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .section {
+            padding: 56px 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 34px;
+            text-wrap: balance;
+        }
+
+        .page-header {
+            padding: 54px 20px 42px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+        }
+
+        .page-header p {
+            font-size: 12px;
+        }
+
+        .hero {
+            height: 78vh;
+            height: 78svh;
+            min-height: 480px;
+        }
+
+        .hero-title {
+            font-size: 34px;
+        }
+
+        .hero-sub {
+            font-size: 12px;
+            letter-spacing: 1.6px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            margin-bottom: 26px;
+        }
+
+        .hero-btn {
+            padding: 13px 26px;
+            font-size: 14px;
+        }
+
+        .stats {
+            margin-left: 12px;
+            margin-right: 12px;
+            padding: 24px 12px;
+            border-radius: 16px;
+        }
+
+        .stat-item {
+            padding: 12px 6px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            line-height: 1.35;
+        }
+
+        /* 2x2 contact cards instead of four tall cards. */
+        .info-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .info-card {
+            padding: 18px 12px;
+        }
+
+        .info-icon {
+            width: 46px;
+            height: 46px;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .info-card h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .info-card p {
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .info-card p a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .kontak-form-box {
+            padding: 22px 16px;
+        }
+
+        /* 16px prevents iOS Safari from zooming form fields on focus. */
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            font-size: 16px;
+        }
+
+        .footer {
+            /* Ruang ekstra agar tombol WhatsApp & back-to-top tidak menutupi copyright. */
+            padding: 48px 20px calc(124px + env(safe-area-inset-bottom));
+        }
+
+        .footer-grid {
+            gap: 26px;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            font-size: 11px;
+        }
+
+        .page-header + .section,
+        .page-header + .section.bg-gray {
+            padding-top: 40px;
+        }
+
+        .login-box {
+            padding: 32px 22px;
+            border-radius: 20px;
+        }
+
+        .login-logo {
+            width: 68px;
+            height: 68px;
+            margin-bottom: 16px;
+        }
+
+        .login-box h1 {
+            font-size: 20px;
+        }
+
+        .login-box input {
+            font-size: 16px;
+        }
+
+        .back-home {
+            top: 16px;
+            left: 16px;
+        }
+
+        .filter-btn {
+            min-height: 40px;
+        }
+
+        .socials a {
+            width: 40px;
+            height: 40px;
+        }
+
+        .detail-konten,
+        .jurusan-block,
+        .ekskul-detail-body {
+            overflow-wrap: anywhere;
+        }
+
+        .detail-konten img,
+        .jurusan-block img,
+        .ekskul-detail-body img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    @media (max-width: 480px) {
+        [id] {
+            scroll-margin-top: 76px;
+        }
+
+        .section {
+            padding: 46px 16px;
+        }
+
+        .page-header h1 {
+            font-size: 26px;
+        }
+
+        .hero {
+            min-height: 440px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+        }
+
+        .stat-item {
+            padding: 12px 4px;
+        }
+
+        .cta-section {
+            margin: 0 12px 32px;
+            padding: 40px 20px;
+        }
+
+        .filter-btn {
+            padding: 9px 16px;
+            font-size: 12px;
+        }
+
+        .wa-float {
+            bottom: max(16px, env(safe-area-inset-bottom));
+            left: 16px;
+        }
+
+        .back-to-top {
+            bottom: calc(76px + env(safe-area-inset-bottom));
+            right: 16px;
+        }
+
+        .mobile-menu {
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .mobile-menu.open {
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+    }
+
+    @media (max-width: 359px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+/* Testimoni alumni: foto bulat */
+.testimoni-avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.testimoni-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+

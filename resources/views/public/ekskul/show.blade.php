@@ -1,0 +1,140 @@
+@extends('layouts.site')
+
+@section('title', $ekskul->nama . ' - SMK Al-Madani Garut')
+@section('description', \Illuminate\Support\Str::limit($ekskul->deskripsi ?: 'Informasi lengkap ekstrakurikuler ' . $ekskul->nama, 155))
+@section('og_image', $ekskul->gambar_url)
+
+@section('content')
+    <!-- HERO EKSKUL -->
+    <section
+        class="jurusan-hero"
+        id="ekskulHero"
+        style="background-image: linear-gradient(135deg, {{ $ekskul->warna_hero }}, #111827)"
+    >
+        <div class="jurusan-hero-overlay"></div>
+        <div class="jurusan-hero-content">
+            <div class="jurusan-hero-logo" id="ekskulHeroLogo">
+                <img src="{{ $ekskul->gambar_url }}" alt="Logo {{ $ekskul->nama }}" />
+            </div>
+            <span class="jurusan-hero-badge">EKSTRAKURIKULER</span>
+            <h1>{{ $ekskul->nama }}</h1>
+            <p>{{ $ekskul->kategori }}</p>
+        </div>
+    </section>
+
+    <!-- KONTEN DETAIL -->
+    <section class="section">
+        <div class="section-container">
+            <div class="jurusan-detail-grid">
+                <!-- Kolom Kiri -->
+                <div class="jurusan-detail-main reveal">
+                    <div class="jurusan-block">
+                        <h2>
+                            <i class="fas fa-book-open text-green-600"></i> Tentang Ekskul
+                        </h2>
+                        <p>{{ $ekskul->deskripsi }}</p>
+                    </div>
+
+                    <div class="jurusan-block">
+                        <h2>
+                            <i class="fas fa-calendar-check text-blue-600"></i> Kegiatan Rutin
+                        </h2>
+                        <ul class="jurusan-list">
+                            <li>Latihan rutin mingguan</li>
+                            <li>Persiapan lomba / turnamen</li>
+                            <li>Evaluasi dan pembinaan anggota</li>
+                        </ul>
+                    </div>
+
+                    <div class="jurusan-block">
+                        <h2>
+                            <i class="fas fa-trophy text-yellow-500"></i> Prestasi &amp; Pencapaian
+                        </h2>
+                        <ul class="jurusan-list">
+                            <li>Prestasi tingkat sekolah</li>
+                            <li>Prestasi tingkat kabupaten/kota</li>
+                            <li>Prestasi tingkat provinsi/nasional (jika ada)</li>
+                        </ul>
+                    </div>
+
+                    <div class="jurusan-block">
+                        <h2>
+                            <i class="fas fa-lightbulb text-orange-500"></i> Manfaat Ikut Ekskul
+                        </h2>
+                        <div class="jurusan-karier">
+                            <span class="karier-badge">Mengembangkan Bakat</span>
+                            <span class="karier-badge">Melatih Kerja Sama Tim</span>
+                            <span class="karier-badge">Menambah Pengalaman</span>
+                            <span class="karier-badge">Mengisi Waktu Luang</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan -->
+                <div class="jurusan-detail-side">
+                    <div class="jurusan-info-card reveal">
+                        <h3>Info Ekskul</h3>
+                        <div class="jurusan-info-item">
+                            <span class="info-label">Kategori</span>
+                            <span class="info-value">{{ $ekskul->kategori }}</span>
+                        </div>
+                        <div class="jurusan-info-item">
+                            <span class="info-label">Jadwal</span>
+                            <span class="info-value">Lihat Pengumuman</span>
+                        </div>
+                        <div class="jurusan-info-item">
+                            <span class="info-label">Pembina</span>
+                            <span class="info-value">Tim Kesiswaan</span>
+                        </div>
+                        <div class="jurusan-info-item">
+                            <span class="info-label">Status</span>
+                            <span class="info-value text-green-600 font-bold">Buka Pendaftaran</span>
+                        </div>
+                    </div>
+
+                    <div class="jurusan-cta-card reveal">
+                        <h3>Tertarik Bergabung?</h3>
+                        <p>
+                            Daftarkan dirimu sekarang di ekskul
+                            <strong>{{ $ekskul->nama }}</strong>
+                        </p>
+                        <a href="{{ route('kontak') }}" class="jurusan-cta-btn">
+                            Daftar Sekarang <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="jurusan-other reveal">
+                        <h3>Ekskul Lainnya</h3>
+                        <div class="other-jurusan-list">
+                            @forelse ($lainnya as $item)
+                                <a href="{{ route('ekskul.show', $item->slug) }}" class="other-jurusan-item">
+                                    <div class="other-jurusan-logo" style="background: #fff">
+                                        <img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" loading="lazy" />
+                                    </div>
+                                    <div>
+                                        <h4>{{ $item->nama }}</h4>
+                                        <p>{{ $item->kategori }}</p>
+                                    </div>
+                                    <span><i class="fas fa-arrow-right"></i></span>
+                                </a>
+                            @empty
+                                <p style="font-size: 12px; color: #6b7280">Belum ada ekskul lain.</p>
+                            @endforelse
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal">
+        <div class="cta-content">
+            <h2>Kembangkan Bakatmu!</h2>
+            <p>Bergabung dengan ekskul favoritmu di SMK Al-Madani Garut.</p>
+            <a href="{{ route('ekskul.index') }}" class="cta-button">
+                Lihat Semua Ekskul <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+@endsection
