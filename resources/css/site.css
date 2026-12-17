@@ -69,6 +69,31 @@
         border-width: 0;
     }
 
+    /* Tombol menuju dashboard saat pengguna sudah login (navbar publik). */
+    .btn-dashboard {
+        background: #1e3a8a;
+        color: #fff;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 13px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+    }
+
+    .btn-dashboard:hover {
+        background: #172554;
+        color: #fff;
+        transform: scale(1.05);
+    }
+
     .pagination-wrap {
         display: flex;
         justify-content: center;
@@ -371,11 +396,25 @@
             height: 44px;
         }
 
+        .nav-right .btn-dashboard {
+            display: none;
+        }
+
         .mobile-menu .btn-login {
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 6px;
             min-height: 46px;
+        }
+
+        .mobile-menu .btn-dashboard {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 46px;
+            margin-top: 12px;
         }
 
         .mobile-search {

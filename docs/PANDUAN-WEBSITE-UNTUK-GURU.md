@@ -84,6 +84,8 @@ Dashboard menampilkan ringkasan:
 
 > Catatan: jadwal hari ini dan daftar jadwal diambil dari **jadwal yang diisi admin**. Data nilai dan absensi juga tersimpan sungguhan di database.
 
+> **Melihat website tanpa logout:** klik menu **Lihat Website** di bagian bawah sidebar. Website terbuka di tab baru, jadi Anda tetap login di panel. Saat sedang melihat website dalam keadaan login, navbar menampilkan tombol **Dashboard** untuk kembali ke panel.
+
 ### 5.3 Input Nilai
 
 Menu **Input Nilai** digunakan untuk memasukkan:

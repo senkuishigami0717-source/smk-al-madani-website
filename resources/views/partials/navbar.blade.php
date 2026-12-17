@@ -28,6 +28,7 @@
         @endif
         <button class="btn-theme" id="themeToggle" title="Ganti Tema" aria-label="Ganti tema" type="button"><i class="fas fa-moon"></i></button>
         @auth
+            <a href="{{ route('dashboard') }}" class="btn-dashboard" title="Buka dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
             <a href="{{ route('profile.edit') }}" class="btn-login" title="Profil saya"><i class="fas fa-user-circle"></i> Profil</a>
         @else
             <a href="{{ route('login') }}" class="btn-login">Login</a>
@@ -54,6 +55,7 @@
     <a href="{{ route('kontak') }}">Kontak</a>
     <button class="btn-theme" id="themeToggleMobile" title="Ganti Tema" aria-label="Ganti tema" type="button"><i class="fas fa-moon"></i></button>
     @auth
+        <a href="{{ route('dashboard') }}" class="btn-dashboard"><i class="fas fa-th-large"></i> Dashboard</a>
         <a href="{{ route('profile.edit') }}" class="btn-login"><i class="fas fa-user-circle"></i> Profil</a>
     @else
         <a href="{{ route('login') }}" class="btn-login">Login</a>

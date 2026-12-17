@@ -48,6 +48,7 @@
         };
 
         $profileMenu = ['section' => 'profil', 'route' => 'profile.edit', 'icon' => 'fa-user-circle', 'label' => 'Profil Saya'];
+        $websiteMenu = ['section' => 'beranda', 'route' => 'home', 'icon' => 'fa-globe', 'label' => 'Lihat Website', 'new_tab' => true];
 
         $menus = $isAdmin
             ? [
@@ -88,11 +89,12 @@
                     ]
                     : [
                         $profileMenu,
-                        ['section' => 'beranda', 'route' => 'home', 'icon' => 'fa-globe', 'label' => 'Kembali ke Website'],
+                        $websiteMenu,
                     ]));
 
         if (! $isPengguna) {
             $menus[] = $profileMenu;
+            $menus[] = $websiteMenu;
         }
     @endphp
 
@@ -118,8 +120,11 @@
         <ul class="sidebar-menu">
             @foreach ($menus as $menu)
                 <li>
-                    <a href="{{ route($menu['route']) }}" @class(['active' => $currentSection === $menu['section']])>
+                    <a href="{{ route($menu['route']) }}" @class(['active' => $currentSection === $menu['section']]) @if (! empty($menu['new_tab'])) target="_blank" rel="noopener" title="Buka di tab baru" @endif>
                         <i class="fas {{ $menu['icon'] }} menu-icon"></i> {{ $menu['label'] }}
+                        @if (! empty($menu['new_tab']))
+                            <i class="fas fa-arrow-up-right-from-square" style="margin-left: auto; font-size: 11px; opacity: 0.7"></i>
+                        @endif
                         @if (isset($menu['badge']))
                             <span class="menu-badge">{{ $menu['badge'] }}</span>
                         @endif
