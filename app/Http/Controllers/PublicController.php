@@ -133,7 +133,7 @@ class PublicController extends Controller
 
     public function ekskulShow(string $slug): View
     {
-        $ekskul = Ekskul::query()->where('slug', $slug)->firstOrFail();
+        $ekskul = Ekskul::query()->with('fotos')->where('slug', $slug)->firstOrFail();
 
         $lainnya = Ekskul::query()
             ->whereKeyNot($ekskul->id)

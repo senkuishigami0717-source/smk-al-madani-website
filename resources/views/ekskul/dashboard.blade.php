@@ -9,10 +9,13 @@
             </div>
         </div>
     @else
+        @php($checklist = $ekskul->checklist_profil)
+        @php($selesai = collect($checklist)->where('done', true)->count())
+
         <div class="welcome-banner welcome-ekskul">
             <div class="welcome-banner-content">
                 <h2>Halo, {{ auth()->user()->nama_depan }}!</h2>
-                <p>Kelola profil {{ $ekskul->nama }} agar informasi di website selalu terbaru.</p>
+                <p>Kelola profil, info pendaftaran, dan galeri foto {{ $ekskul->nama }} agar informasi di website selalu terbaru.</p>
             </div>
             <div class="welcome-emoji"><i class="fas fa-running"></i></div>
         </div>
@@ -25,18 +28,18 @@
             </div>
             <div class="stat-box">
                 <div class="stat-icon green"><i class="fas fa-circle-check"></i></div>
-                <div class="stat-value" style="font-size: 20px">{{ $ekskul->profil_lengkap ? 'Lengkap' : 'Belum' }}</div>
+                <div class="stat-value" style="font-size: 20px">{{ $selesai }}/{{ count($checklist) }}</div>
                 <div class="stat-label">Kelengkapan Profil</div>
             </div>
             <div class="stat-box">
-                <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
-                <div class="stat-value" style="font-size: 18px">{{ $ekskul->updated_at?->format('d/m/Y') ?? '-' }}</div>
-                <div class="stat-label">Terakhir Diperbarui</div>
+                <div class="stat-icon orange"><i class="fas fa-images"></i></div>
+                <div class="stat-value" style="font-size: 20px">{{ $jumlahFoto }} Foto</div>
+                <div class="stat-label">Galeri Kegiatan</div>
             </div>
             <div class="stat-box">
-                <div class="stat-icon purple"><i class="fas fa-user-shield"></i></div>
-                <div class="stat-value" style="font-size: 18px">{{ auth()->user()->status === 'aktif' ? 'Aktif' : 'Nonaktif' }}</div>
-                <div class="stat-label">Status Akun</div>
+                <div class="stat-icon purple"><i class="fas fa-bullhorn"></i></div>
+                <div class="stat-value" style="font-size: 17px">{{ $ekskul->status_tampil }}</div>
+                <div class="stat-label">Status Pendaftaran</div>
             </div>
         </div>
 
@@ -48,7 +51,7 @@
                         Lihat Halaman Publik <i class="fas fa-arrow-up-right-from-square" style="font-size: 10px"></i>
                     </a>
                 </div>
-                <div class="ekskul-photo-row" style="margin-bottom: 0">
+                <div class="ekskul-photo-row">
                     <div class="ekskul-photo">
                         <img src="{{ $ekskul->gambar_url }}" alt="{{ $ekskul->nama }}" />
                     </div>
@@ -57,37 +60,53 @@
                         <p style="font-size: 13px; color: #6b7280; line-height: 1.7; margin-bottom: 14px">
                             {{ $ekskul->deskripsi ?: 'Deskripsi ekskul belum diisi. Lengkapi melalui tombol di bawah.' }}
                         </p>
-                        <a href="{{ route('ekskul.profil.edit') }}" class="admin-add-btn" style="background: #0f766e; text-decoration: none">
-                            <i class="fas fa-pen-to-square"></i> Edit Profil &amp; Foto
-                        </a>
+                        <div class="admin-actions">
+                            <a href="{{ route('ekskul.profil.edit') }}" class="admin-add-btn" style="background: #0f766e; text-decoration: none">
+                                <i class="fas fa-pen-to-square"></i> Edit Profil &amp; Info
+                            </a>
+                            <a href="{{ route('ekskul.galeri.index') }}" class="admin-add-btn" style="background: #1e3a8a; text-decoration: none">
+                                <i class="fas fa-images"></i> Kelola Galeri Foto
+                            </a>
+                        </div>
                     </div>
                 </div>
+
+                <hr class="profile-divider" />
+
+                @if ($ekskul->fotos->isNotEmpty())
+                    <div class="ekskul-dashboard-galeri">
+                        @foreach ($ekskul->fotos as $foto)
+                            <a href="{{ route('ekskul.galeri.index') }}" title="{{ $foto->keterangan ?: 'Foto galeri' }}">
+                                <img src="{{ $foto->gambar_url }}" alt="{{ $foto->keterangan ?: 'Foto kegiatan '.$ekskul->nama }}" loading="lazy" />
+                            </a>
+                        @endforeach
+                    </div>
+                    <p class="form-hint" style="margin-top: 10px">
+                        <i class="fas fa-circle-info"></i>
+                        Menampilkan {{ min(4, $jumlahFoto) }} dari {{ $jumlahFoto }} foto galeri. Terakhir diperbarui {{ $ekskul->updated_at?->format('d/m/Y H:i') ?? '-' }}.
+                    </p>
+                @else
+                    <p class="form-hint">
+                        <i class="fas fa-circle-info"></i>
+                        Belum ada foto kegiatan di galeri. Terakhir diperbarui {{ $ekskul->updated_at?->format('d/m/Y H:i') ?? '-' }}.
+                    </p>
+                @endif
             </div>
 
             <div class="admin-card">
                 <div class="admin-card-header">
-                    <h3>Kelengkapan Profil</h3>
+                    <h3>Kelengkapan Profil ({{ $selesai }}/{{ count($checklist) }})</h3>
                 </div>
                 <ul class="profil-checklist">
-                    <li class="{{ filled($ekskul->nama) ? 'done' : 'todo' }}">
-                        <i class="fas {{ filled($ekskul->nama) ? 'fa-circle-check' : 'fa-circle-exclamation' }}"></i>
-                        Nama ekskul
-                    </li>
-                    <li class="{{ filled($ekskul->kategori) ? 'done' : 'todo' }}">
-                        <i class="fas {{ filled($ekskul->kategori) ? 'fa-circle-check' : 'fa-circle-exclamation' }}"></i>
-                        Kategori
-                    </li>
-                    <li class="{{ filled($ekskul->deskripsi) ? 'done' : 'todo' }}">
-                        <i class="fas {{ filled($ekskul->deskripsi) ? 'fa-circle-check' : 'fa-circle-exclamation' }}"></i>
-                        Deskripsi
-                    </li>
-                    <li class="{{ filled($ekskul->gambar) ? 'done' : 'todo' }}">
-                        <i class="fas {{ filled($ekskul->gambar) ? 'fa-circle-check' : 'fa-circle-exclamation' }}"></i>
-                        Foto / logo ekskul
-                    </li>
+                    @foreach ($checklist as $item)
+                        <li class="{{ $item['done'] ? 'done' : 'todo' }}">
+                            <i class="fas {{ $item['done'] ? 'fa-circle-check' : 'fa-circle-exclamation' }}"></i>
+                            {{ $item['label'] }}
+                        </li>
+                    @endforeach
                 </ul>
                 <p class="form-hint" style="margin-top: 16px">
-                    <i class="fas fa-circle-info"></i> Setiap perubahan langsung tampil di halaman publik website.
+                    <i class="fas fa-circle-info"></i> Setiap perubahan di Profil Ekskul dan Galeri Foto langsung tampil di halaman publik website.
                 </p>
             </div>
         </div>

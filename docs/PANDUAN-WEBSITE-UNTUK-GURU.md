@@ -59,7 +59,7 @@ Semua halaman dirancang **responsif**, artinya tampilannya menyesuaikan layar HP
 | **Admin** | Mengelola seluruh isi website: berita, galeri, akun pengelola ekskul, program keahlian, testimoni alumni, halaman Tentang Kami, guru & staf, data siswa, jadwal pelajaran, akun pengguna, dan pesan kontak. |
 | **Guru** | Input nilai, mencatat absensi, melihat jadwal mengajar, melihat data siswa, membuat pengumuman, dan mengubah profil sendiri. |
 | **Kepala Sekolah** | Melihat laporan akademik, memantau aktivitas guru, kehadiran siswa, dan seluruh jadwal pelajaran, menyetujui berita, membuat pengumuman, dan mengubah profil sendiri. |
-| **Pengelola Ekskul** | Login dengan akun yang dibuat admin, lalu mengubah nama, kategori, deskripsi, dan foto ekskul sendiri lewat panel ekskul; bisa juga mengubah profil sendiri. |
+| **Pengelola Ekskul** | Login dengan akun yang dibuat admin, lalu mengubah seluruh isi halaman ekskul sendiri (identitas, pembina, jadwal, status pendaftaran, kegiatan rutin, prestasi, manfaat, foto/logo, dan galeri foto kegiatan) lewat panel ekskul; bisa juga mengubah profil sendiri. |
 | **Pengguna umum** | Melihat website dan mengubah profil sendiri. Tidak masuk ke panel manajemen. |
 
 Satu akun hanya bisa membuka menu sesuai perannya. Guru tidak bisa membuka menu admin, dan sebaliknya.
@@ -195,7 +195,7 @@ Guru tidak memakai menu ini, tetapi penting tahu ke mana harus mengajukan peruba
 | **Kelola Statistik** | Mengubah angka statistik di beranda. |
 | **Reset Data** | Menghapus data contoh. **Hanya admin**, dan harus sangat hati-hati. |
 
-Jika guru ingin memperbarui berita, foto kegiatan, atau profil guru, ajukan ke admin/operator website. Untuk memperbarui nama, kategori, deskripsi, atau foto ekskul, ajukan ke pengelola ekskul masing-masing.
+Jika guru ingin memperbarui berita, foto kegiatan, atau profil guru, ajukan ke admin/operator website. Untuk memperbarui seluruh konten ekskul (profil, info pendaftaran, kegiatan, prestasi, manfaat, dan galeri foto), ajukan ke pengelola ekskul masing-masing.
 
 ### 7.1 Akun pengelola ekskul
 
@@ -205,12 +205,19 @@ Di panel ekskul tersedia menu:
 
 | Menu | Untuk apa |
 |---|---|
-| **Dashboard** | Melihat ringkasan dan kelengkapan profil ekskul. |
-| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, dan mengunggah foto/logo ekskul. |
+| **Dashboard** | Melihat ringkasan ekskul, jumlah foto galeri, status pendaftaran, dan checklist kelengkapan profil. |
+| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, serta foto/logo ekskul. |
+| **Galeri Foto** | Mengunggah foto kegiatan (bisa beberapa sekaligus), mengubah keterangan tiap foto, dan menghapus foto. |
 | **Profil Saya** | Mengubah nama akun, email, foto profil, dan password. |
 | **Lihat Website** | Membuka halaman publik di tab baru tanpa logout. |
 
-Perubahan yang disimpan di **Profil Ekskul** langsung tampil di halaman publik `/ekskul`. Jika lupa password, admin dapat mereset password akun ekskul lewat menu **Akun Ekstrakurikuler**.
+**Ketentuan teks daftar di Profil Ekskul:** isian Kegiatan Rutin, Prestasi, dan Manfaat ditulis satu poin per baris. Jika dikosongkan, halaman publik memakai daftar bawaan (contoh: "Latihan rutin mingguan").
+
+**Ketentuan Galeri Foto:** format JPG, PNG, atau WEBP, maksimal 5 MB per foto (otomatis dikompres), maksimal 10 foto sekali unggah, dan total 40 foto per ekskul. Foto yang diunggah tampil di bagian **Galeri Kegiatan** halaman publik `/ekskul/{nama}` dengan lightbox.
+
+**Link pendaftaran:** tombol "Daftar Sekarang" di halaman publik mengarah ke link pendaftaran (misalnya `https://wa.me/6282114810277` atau Instagram ekskul). Jika dikosongkan, tombol mengarah ke halaman **Kontak**. Jika status pendaftaran dipilih **Tutup Pendaftaran**, tombol berubah menjadi "Hubungi Kami" dan pendaftar diarahkan menghubungi sekolah.
+
+Semua perubahan di **Profil Ekskul** dan **Galeri Foto** langsung tampil di halaman publik `/ekskul`. Jika lupa password, admin dapat mereset password akun ekskul lewat menu **Akun Ekstrakurikuler**.
 
 ---
 
@@ -236,14 +243,15 @@ Perubahan yang disimpan di **Profil Ekskul** langsung tampil di halaman publik `
 - Pengumuman guru yang tampil di halaman berita.
 - Profil dan foto untuk semua peran.
 - Dashboard dan laporan kepala sekolah.
-- Admin mengelola berita, galeri, ekskul, jurusan, testimoni, halaman tentang, guru & staf, siswa, pengguna, pesan kontak, dan **jadwal pelajaran**.
+- Admin mengelola berita, galeri, **akun pengelola ekskul**, jurusan, testimoni, halaman tentang, guru & staf, siswa, pengguna, pesan kontak, dan **jadwal pelajaran**.
+- Pengelola ekskul mengubah sendiri profil, info pendaftaran (pembina, jadwal, status, link), kegiatan rutin, prestasi, manfaat, foto/logo, dan **galeri foto kegiatan** ekskulnya lewat panel ekskul.
 - Jadwal mengajar tersimpan di database: guru melihat jadwalnya sendiri, kepala sekolah melihat semua.
 - Tampilan HP, keamanan dasar, dan optimasi mesin pencari.
 
 ### Masih contoh / belum tersedia
 
 - **Progress pembelajaran** di dashboard guru masih tampilan contoh.
-- **Info jadwal, pembina, dan status pendaftaran ekskul** masih teks tetap di halaman detail ekskul.
+- **Pendaftaran ekskul online** belum berupa formulir tersimpan; tombol daftar mengarah ke link WhatsApp/kontak yang diisi pengelola.
 - **Panel siswa/orang tua** belum ada; nilai belum bisa dilihat siswa sendiri.
 - **Absensi mandiri siswa** belum ada; absensi dicatat oleh guru.
 - **Integrasi e-Rapor, SPMB/PPDB, dan perpustakaan digital** belum terhubung.
@@ -306,7 +314,7 @@ Password disimpan dalam bentuk terenkripsi, akses dibatasi sesuai peran, dan ung
 3. Data yang diinput **langsung tersimpan** dan bisa dilihat kepala sekolah.
 4. Pengumuman guru **langsung tampil ke publik**, jadi harus diperiksa dulu.
 5. Jadwal mengajar sudah bisa diatur admin; progress pembelajaran masih tampilan contoh.
-6. Perubahan konten besar (berita, galeri, ekskul, profil guru) diajukan ke admin.
+6. Perubahan konten besar (berita, galeri, profil guru) diajukan ke admin. Konten ekskul (profil, info pendaftaran, kegiatan, prestasi, manfaat, dan galeri foto) diperbarui oleh pengelola ekskul masing-masing lewat panel ekskul.
 7. Jaga kerahasiaan akun dan data siswa.
 
 ---

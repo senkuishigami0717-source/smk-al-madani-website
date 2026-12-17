@@ -96,6 +96,7 @@
                         ? [
                             ['section' => 'dashboard', 'route' => 'ekskul.dashboard', 'icon' => 'fa-th-large', 'label' => 'Dashboard'],
                             ['section' => 'profil-ekskul', 'route' => 'ekskul.profil.edit', 'icon' => 'fa-running', 'label' => 'Profil Ekskul'],
+                            ['section' => 'galeri-ekskul', 'route' => 'ekskul.galeri.index', 'icon' => 'fa-images', 'label' => 'Galeri Foto'],
                         ]
                         : [
                             $profileMenu,

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Ekskul;
+use App\Models\EkskulFoto;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -83,17 +84,28 @@ class EkskulAccountTest extends TestCase
         $this->actingAs($user)->get(route('ekskul.dashboard'))
             ->assertOk()
             ->assertSee('Dashboard Ekskul')
-            ->assertSee('Profil Ekskul');
+            ->assertSee('Profil Ekskul')
+            ->assertSee('Galeri Foto');
 
         $this->actingAs($user)->get(route('ekskul.profil.edit'))
             ->assertOk()
             ->assertSee('Profil Ekstrakurikuler')
-            ->assertSee('Ganti Foto / Logo Ekskul');
+            ->assertSee('Ganti Foto / Logo Ekskul')
+            ->assertSee('Kegiatan Rutin')
+            ->assertSee('Prestasi &amp; Pencapaian', false)
+            ->assertSee('Status Pendaftaran');
 
         $response = $this->actingAs($user)->put(route('ekskul.profil.update'), [
             'nama' => 'Robotik Al-Madani',
             'kategori' => 'Akademik',
             'deskripsi' => 'Belajar membuat robot.',
+            'pembina' => 'Pak Budi',
+            'jadwal' => 'Setiap Jumat, 14.00 - 16.00',
+            'status_pendaftaran' => 'Buka Pendaftaran',
+            'kegiatan_rutin' => "Latihan rutin mingguan\nPersiapan lomba",
+            'prestasi' => "Juara 1 LKS Kabupaten\nJuara 2 Robotik Provinsi",
+            'manfaat' => "Mengembangkan Bakat\nMelatih Kerja Sama Tim",
+            'kontak_pendaftaran' => 'https://wa.me/6282114810277',
             'gambar_file' => UploadedFile::fake()->image('robotik.png', 400, 400),
         ]);
 
@@ -105,17 +117,159 @@ class EkskulAccountTest extends TestCase
 
         $this->assertSame('Robotik Al-Madani', $ekskul->nama);
         $this->assertSame('Belajar membuat robot.', $ekskul->deskripsi);
+        $this->assertSame('Pak Budi', $ekskul->pembina);
+        $this->assertSame('Setiap Jumat, 14.00 - 16.00', $ekskul->jadwal);
+        $this->assertSame(['Latihan rutin mingguan', 'Persiapan lomba'], $ekskul->kegiatan_rutin_list);
+        $this->assertSame(['Juara 1 LKS Kabupaten', 'Juara 2 Robotik Provinsi'], $ekskul->prestasi_list);
+        $this->assertSame(['Mengembangkan Bakat', 'Melatih Kerja Sama Tim'], $ekskul->manfaat_list);
         $this->assertStringStartsWith('uploads/ekskul/', $ekskul->gambar);
         $this->assertFileExists(public_path($ekskul->gambar));
         $this->assertSame('Futsal', $other->nama);
         $this->assertTrue($ekskul->profil_lengkap);
 
-        $this->get(route('ekskul.show', $ekskul->slug))
+        $publicResponse = $this->get(route('ekskul.show', $ekskul->slug))
             ->assertOk()
             ->assertSee('Robotik Al-Madani')
-            ->assertSee(asset($ekskul->gambar), false);
+            ->assertSee(asset($ekskul->gambar), false)
+            ->assertSee('Pak Budi')
+            ->assertSee('Setiap Jumat, 14.00 - 16.00')
+            ->assertSee('Latihan rutin mingguan')
+            ->assertSee('Juara 1 LKS Kabupaten')
+            ->assertSee('Mengembangkan Bakat')
+            ->assertSee('https://wa.me/6282114810277', false);
 
         @unlink(public_path($ekskul->gambar));
+    }
+
+    public function test_public_page_uses_defaults_when_detail_fields_are_empty(): void
+    {
+        $ekskul = Ekskul::query()->create([
+            'nama' => 'Pramuka',
+            'kategori' => 'Organisasi',
+            'deskripsi' => 'Belajar kepemimpinan.',
+        ]);
+
+        $this->get(route('ekskul.show', $ekskul->slug))
+            ->assertOk()
+            ->assertSee('Tim Kesiswaan')
+            ->assertSee('Lihat Pengumuman')
+            ->assertSee('Buka Pendaftaran')
+            ->assertSee('Latihan rutin mingguan')
+            ->assertSee('Mengembangkan Bakat')
+            ->assertDontSee('Galeri Kegiatan');
+    }
+
+    public function test_extracurricular_user_can_manage_own_gallery_photos(): void
+    {
+        $ekskul = Ekskul::query()->create([
+            'nama' => 'Robotik',
+            'kategori' => 'Akademik',
+            'deskripsi' => 'Belajar membuat robot.',
+        ]);
+        $other = Ekskul::query()->create([
+            'nama' => 'Futsal',
+            'kategori' => 'Olahraga',
+            'deskripsi' => 'Olahraga favorit.',
+        ]);
+        $user = $this->user('ekskul', 'robotik@example.test', $ekskul->id);
+        $otherUser = $this->user('ekskul', 'futsal@example.test', $other->id);
+
+        $this->actingAs($user)->get(route('ekskul.galeri.index'))
+            ->assertOk()
+            ->assertSee('Unggah Foto Kegiatan');
+
+        $this->actingAs($user)->post(route('ekskul.galeri.store'), [
+            'foto' => [
+                UploadedFile::fake()->image('latihan1.jpg', 800, 600),
+                UploadedFile::fake()->image('latihan2.png', 800, 600),
+            ],
+            'keterangan' => 'Latihan rutin',
+        ])->assertRedirect(route('ekskul.galeri.index'))->assertSessionHasNoErrors();
+
+        $fotos = $ekskul->fotos()->get();
+        $this->assertCount(2, $fotos);
+
+        foreach ($fotos as $foto) {
+            $this->assertStringStartsWith('uploads/ekskul/galeri/', $foto->gambar);
+            $this->assertFileExists(public_path($foto->gambar));
+            $this->assertSame('Latihan rutin', $foto->keterangan);
+        }
+
+        $this->get(route('ekskul.show', $ekskul->slug))
+            ->assertOk()
+            ->assertSee('Galeri Kegiatan')
+            ->assertSee(asset($fotos[0]->gambar), false);
+
+        $foto = $fotos->first();
+
+        $this->actingAs($otherUser)->put(route('ekskul.galeri.update', $foto), ['keterangan' => 'Ambil alih'])->assertForbidden();
+        $this->actingAs($otherUser)->delete(route('ekskul.galeri.destroy', $foto))->assertForbidden();
+
+        $this->actingAs($user)->put(route('ekskul.galeri.update', $foto), ['keterangan' => 'Latihan Jumat'])
+            ->assertRedirect(route('ekskul.galeri.index'));
+        $this->assertSame('Latihan Jumat', $foto->fresh()->keterangan);
+
+        $path = $foto->gambar;
+        $this->actingAs($user)->delete(route('ekskul.galeri.destroy', $foto))
+            ->assertRedirect(route('ekskul.galeri.index'));
+        $this->assertDatabaseMissing('ekskul_fotos', ['id' => $foto->id]);
+        $this->assertFileDoesNotExist(public_path($path));
+
+        foreach (EkskulFoto::query()->where('ekskul_id', $ekskul->id)->get() as $sisa) {
+            @unlink(public_path($sisa->gambar));
+        }
+    }
+
+    public function test_public_page_handles_closed_and_upcoming_registration_status(): void
+    {
+        $ekskul = Ekskul::query()->create([
+            'nama' => 'Paduan Suara',
+            'kategori' => 'Seni',
+            'deskripsi' => 'Bernyanyi bersama.',
+            'status_pendaftaran' => 'Tutup Pendaftaran',
+            'kontak_pendaftaran' => 'https://wa.me/6282114810277',
+        ]);
+
+        $this->get(route('ekskul.show', $ekskul->slug))
+            ->assertOk()
+            ->assertSee('Tutup Pendaftaran')
+            ->assertSee('ekskul-status-tutup', false)
+            ->assertSee('Hubungi Kami')
+            ->assertSee(route('kontak'), false)
+            ->assertDontSee('Daftar Sekarang');
+
+        $ekskul->update(['status_pendaftaran' => 'Segera Dibuka']);
+
+        $this->get(route('ekskul.show', $ekskul->slug))
+            ->assertOk()
+            ->assertSee('Segera Dibuka')
+            ->assertSee('ekskul-status-segera', false)
+            ->assertSee('Daftar Sekarang')
+            ->assertSee('https://wa.me/6282114810277', false);
+    }
+
+    public function test_admin_deleting_extracurricular_removes_gallery_files(): void
+    {
+        $admin = $this->user('admin', 'admin@example.test');
+        $ekskul = Ekskul::query()->create([
+            'nama' => 'Pramuka',
+            'kategori' => 'Organisasi',
+            'deskripsi' => 'Belajar kepemimpinan.',
+        ]);
+        $path = 'uploads/ekskul/galeri/test-'.uniqid().'.jpg';
+        @mkdir(dirname(public_path($path)), 0775, true);
+        file_put_contents(public_path($path), 'dummy');
+        $foto = $ekskul->fotos()->create([
+            'gambar' => $path,
+            'keterangan' => 'Tes',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.ekskul.destroy', $ekskul))
+            ->assertRedirect(route('admin.ekskul.index'));
+
+        $this->assertDatabaseMissing('ekskul_fotos', ['id' => $foto->id]);
+        $this->assertFileDoesNotExist(public_path($path));
     }
 
     public function test_extracurricular_user_cannot_open_admin_panel(): void

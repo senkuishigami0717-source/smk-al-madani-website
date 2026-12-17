@@ -5,6 +5,14 @@
 @section('og_image', $ekskul->gambar_url)
 
 @section('content')
+    @php
+        $fotos = $ekskul->fotos;
+        $statusTampil = $ekskul->status_tampil;
+        $bolehDaftar = $statusTampil !== 'Tutup Pendaftaran';
+        $pakaiLinkEksternal = $bolehDaftar && filled($ekskul->kontak_pendaftaran);
+        $daftarUrl = $pakaiLinkEksternal ? $ekskul->kontak_pendaftaran : route('kontak');
+    @endphp
+
     <!-- HERO EKSKUL -->
     <section
         class="jurusan-hero"
@@ -40,9 +48,9 @@
                             <i class="fas fa-calendar-check text-blue-600"></i> Kegiatan Rutin
                         </h2>
                         <ul class="jurusan-list">
-                            <li>Latihan rutin mingguan</li>
-                            <li>Persiapan lomba / turnamen</li>
-                            <li>Evaluasi dan pembinaan anggota</li>
+                            @foreach ($ekskul->kegiatan_rutin_list as $kegiatan)
+                                <li>{{ $kegiatan }}</li>
+                            @endforeach
                         </ul>
                     </div>
 
@@ -51,9 +59,9 @@
                             <i class="fas fa-trophy text-yellow-500"></i> Prestasi &amp; Pencapaian
                         </h2>
                         <ul class="jurusan-list">
-                            <li>Prestasi tingkat sekolah</li>
-                            <li>Prestasi tingkat kabupaten/kota</li>
-                            <li>Prestasi tingkat provinsi/nasional (jika ada)</li>
+                            @foreach ($ekskul->prestasi_list as $prestasi)
+                                <li>{{ $prestasi }}</li>
+                            @endforeach
                         </ul>
                     </div>
 
@@ -62,12 +70,36 @@
                             <i class="fas fa-lightbulb text-orange-500"></i> Manfaat Ikut Ekskul
                         </h2>
                         <div class="jurusan-karier">
-                            <span class="karier-badge">Mengembangkan Bakat</span>
-                            <span class="karier-badge">Melatih Kerja Sama Tim</span>
-                            <span class="karier-badge">Menambah Pengalaman</span>
-                            <span class="karier-badge">Mengisi Waktu Luang</span>
+                            @foreach ($ekskul->manfaat_list as $manfaat)
+                                <span class="karier-badge">{{ $manfaat }}</span>
+                            @endforeach
                         </div>
                     </div>
+
+                    @if ($fotos->isNotEmpty())
+                        <div class="jurusan-block">
+                            <h2>
+                                <i class="fas fa-images text-teal-600"></i> Galeri Kegiatan
+                            </h2>
+                            <div class="ekskul-galeri-publik">
+                                @foreach ($fotos as $foto)
+                                    <div
+                                        class="ekskul-galeri-foto"
+                                        data-lightbox="{{ $foto->gambar_url }}"
+                                        data-caption="{{ $foto->keterangan ?: $ekskul->nama }}"
+                                        role="button"
+                                        tabindex="0"
+                                    >
+                                        <img src="{{ $foto->gambar_url }}" alt="{{ $foto->keterangan ?: 'Kegiatan '.$ekskul->nama }}" loading="lazy" />
+                                        @if (filled($foto->keterangan))
+                                            <span class="ekskul-galeri-keterangan">{{ $foto->keterangan }}</span>
+                                        @endif
+                                        <span class="galeri-zoom"><i class="fas fa-search-plus"></i></span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
 
                 <!-- Kolom Kanan -->
@@ -80,26 +112,33 @@
                         </div>
                         <div class="jurusan-info-item">
                             <span class="info-label">Jadwal</span>
-                            <span class="info-value">Lihat Pengumuman</span>
+                            <span class="info-value">{{ $ekskul->jadwal_tampil }}</span>
                         </div>
                         <div class="jurusan-info-item">
                             <span class="info-label">Pembina</span>
-                            <span class="info-value">Tim Kesiswaan</span>
+                            <span class="info-value">{{ $ekskul->pembina_tampil }}</span>
                         </div>
                         <div class="jurusan-info-item">
                             <span class="info-label">Status</span>
-                            <span class="info-value text-green-600 font-bold">Buka Pendaftaran</span>
+                            <span class="info-value font-bold {{ $ekskul->status_class }}">{{ $statusTampil }}</span>
                         </div>
                     </div>
 
                     <div class="jurusan-cta-card reveal">
                         <h3>Tertarik Bergabung?</h3>
-                        <p>
-                            Daftarkan dirimu sekarang di ekskul
-                            <strong>{{ $ekskul->nama }}</strong>
-                        </p>
-                        <a href="{{ route('kontak') }}" class="jurusan-cta-btn">
-                            Daftar Sekarang <i class="fas fa-arrow-right"></i>
+                        @if ($bolehDaftar)
+                            <p>
+                                Daftarkan dirimu sekarang di ekskul
+                                <strong>{{ $ekskul->nama }}</strong>
+                            </p>
+                        @else
+                            <p>
+                                Pendaftaran ekskul <strong>{{ $ekskul->nama }}</strong> sedang ditutup.
+                                Hubungi sekolah untuk informasi pendaftaran berikutnya.
+                            </p>
+                        @endif
+                        <a href="{{ $daftarUrl }}" @if ($pakaiLinkEksternal) target="_blank" rel="noopener" @endif class="jurusan-cta-btn">
+                            {{ $bolehDaftar ? 'Daftar Sekarang' : 'Hubungi Kami' }} <i class="fas fa-arrow-right"></i>
                         </a>
                     </div>
 
@@ -137,4 +176,15 @@
             </a>
         </div>
     </section>
+
+    @if ($fotos->isNotEmpty())
+        <!-- LIGHTBOX GALERI -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" type="button" aria-label="Tutup">×</button>
+            <div class="lightbox-content">
+                <img src="" alt="" id="lightboxImg" />
+                <div class="lightbox-caption" id="lightboxCaption">Foto Kegiatan</div>
+            </div>
+        </div>
+    @endif
 @endsection

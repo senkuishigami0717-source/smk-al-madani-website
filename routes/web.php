@@ -262,4 +262,8 @@ Route::prefix('panel-ekskul')
         Route::get('/', [EkskulPanel\DashboardController::class, 'index'])->name('dashboard');
         Route::get('/profil', [EkskulPanel\ProfilController::class, 'edit'])->name('profil.edit');
         Route::put('/profil', [EkskulPanel\ProfilController::class, 'update'])->name('profil.update');
+        Route::get('/galeri', [EkskulPanel\GaleriController::class, 'index'])->name('galeri.index');
+        Route::post('/galeri', [EkskulPanel\GaleriController::class, 'store'])->name('galeri.store');
+        Route::put('/galeri/{foto}', [EkskulPanel\GaleriController::class, 'update'])->name('galeri.update');
+        Route::delete('/galeri/{foto}', [EkskulPanel\GaleriController::class, 'destroy'])->name('galeri.destroy');
     });

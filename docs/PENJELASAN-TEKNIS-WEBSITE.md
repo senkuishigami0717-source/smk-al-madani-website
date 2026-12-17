@@ -84,17 +84,17 @@ HTML dikirim ke browser
 
 | Folder/file | Isi |
 |---|---|
-| `app/Http/Controllers/` | 34 controller: publik, admin, guru, kepsek, ekskul, auth, profil |
-| `app/Models/` | 14 model: Berita, Galeri, Ekskul, Jurusan, Guru, Siswa, Nilai, Absensi, Jadwal, Pesan, Statistik, Testimoni, Tentang, User |
+| `app/Http/Controllers/` | 35 controller: publik, admin, guru, kepsek, ekskul, auth, profil |
+| `app/Models/` | 15 model: Berita, Galeri, Ekskul, EkskulFoto, Jurusan, Guru, Siswa, Nilai, Absensi, Jadwal, Pesan, Statistik, Testimoni, Tentang, User |
 | `app/Http/Middleware/` | `EnsureRole` (hak akses) dan `SecurityHeaders` |
 | `app/Services/ImageService.php` | Upload + kompresi gambar |
 | `app/Traits/` | `HasSlug` (slug otomatis), `ClearsPublicCache` (hapus cache) |
 | `app/Support/` | `Html` (sanitasi HTML), `DateInput` (parsing tanggal Indonesia) |
-| `resources/views/` | 57 file Blade |
+| `resources/views/` | 58 file Blade |
 | `resources/css/` | `site.css`, `dashboard.css`, CSS asli |
 | `resources/js/` | `site.js`, `dashboard.js` (vanilla JS) |
-| `routes/web.php` | 110 rute |
-| `database/migrations/` | 15 migration |
+| `routes/web.php` | 114 rute |
+| `database/migrations/` | 17 migration |
 | `database/seeders/` | 12 seeder |
 | `public/` | Document root: `index.php`, aset build, gambar, upload |
 | `public/uploads/` | Foto berita, galeri, avatar, testimoni, tentang |
@@ -111,7 +111,7 @@ HTML dikirim ke browser
 - **Nama database:** `smk_al_madani_laravel`.
 - **Engine:** InnoDB (mendukung transaksi & foreign key).
 - **Charset:** `utf8mb4` (mendukung emoji dan karakter Indonesia).
-- **Jumlah tabel:** 22 tabel (termasuk tabel bawaan Laravel).
+- **Jumlah tabel:** 23 tabel (termasuk tabel bawaan Laravel).
 
 ### 5.2 Daftar tabel
 
@@ -121,7 +121,8 @@ HTML dikirim ke browser
 | Pengguna | `password_reset_tokens`, `sessions` | Reset password & sesi login |
 | Konten | `beritas` | Berita & pengumuman |
 | Konten | `galeris` | Foto galeri |
-| Konten | `ekskuls` | Ekstrakurikuler |
+| Konten | `ekskuls` | Ekstrakurikuler (identitas, pembina, jadwal, status & link pendaftaran, kegiatan rutin, prestasi, manfaat) |
+| Konten | `ekskul_fotos` | Galeri foto kegiatan tiap ekskul (foto, keterangan, urutan) |
 | Konten | `jurusans` | Program keahlian (MPLB, PPLG, PH) |
 | Konten | `testimonis` | Testimoni alumni |
 | Konten | `tentangs` | Isi halaman Tentang Kami dan foto sambutan kepala sekolah di beranda |
@@ -145,6 +146,7 @@ HTML dikirim ke browser
 | `jadwals.guru_email` → `users.email` | Jadwal milik guru tertentu |
 | `siswas.jurusan` → `jurusans.nama` | Relasi logis berdasarkan nama jurusan |
 | `users.ekskul_id` → `ekskuls.id` | Satu akun pengelola terhubung ke satu ekskul |
+| `ekskul_fotos.ekskul_id` → `ekskuls.id` | Satu ekskul punya banyak foto galeri (hapus ekskul = foto ikut terhapus) |
 | `users.role` | Menentukan peran: `admin`, `guru`, `kepsek`, `pengguna`, `ekskul` |
 
 ### 5.4 Contoh isi database saat ini
@@ -155,6 +157,7 @@ HTML dikirim ke browser
 | `beritas` | 3 |
 | `galeris` | 7 |
 | `ekskuls` | 9 |
+| `ekskul_fotos` | 0 |
 | `jurusans` | 3 |
 | `siswas` | 5 |
 | `gurus` | 6 |
@@ -491,7 +494,7 @@ Session guard bawaan Laravel dengan controller login sendiri. Bukan Breeze, buka
 **Tidak ada API terpisah.** Ini aplikasi monolitik: route web langsung mengembalikan HTML.
 
 ### “Berapa tabelnya?”
-**22 tabel**, termasuk tabel bawaan Laravel. Tabel utama: `users`, `beritas`, `galeris`, `ekskuls`, `jurusans`, `siswas`, `gurus`, `nilais`, `absensis`, `jadwals`, `pesans`, `testimonis`, `tentangs`, `statistiks`.
+**23 tabel**, termasuk tabel bawaan Laravel. Tabel utama: `users`, `beritas`, `galeris`, `ekskuls`, `ekskul_fotos`, `jurusans`, `siswas`, `gurus`, `nilais`, `absensis`, `jadwals`, `pesans`, `testimonis`, `tentangs`, `statistiks`.
 
 ### “Contoh relasinya?”
 `nilais.siswa_id` berhubungan dengan `siswas.id`. Satu siswa bisa punya banyak nilai. Absensi juga berhubungan ke siswa.

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Absensi;
 use App\Models\Berita;
 use App\Models\Ekskul;
+use App\Models\EkskulFoto;
 use App\Models\Galeri;
 use App\Models\Guru;
 use App\Models\Nilai;
@@ -64,6 +65,11 @@ class ResetDataController extends Controller
                 $akun->delete();
             }
 
+            foreach (EkskulFoto::query()->get() as $foto) {
+                $this->images->delete($foto->gambar);
+            }
+
+            EkskulFoto::query()->delete();
             Ekskul::query()->delete();
             Guru::query()->delete();
             Testimoni::query()->delete();

@@ -23,7 +23,7 @@ class EkskulController extends Controller
 
     public function index(Request $request): View
     {
-        $ekskul = Ekskul::query()->with('user')->orderBy('kategori')->orderBy('nama')->get();
+        $ekskul = Ekskul::query()->with('user')->withCount('fotos')->orderBy('kategori')->orderBy('nama')->get();
 
         $akunEkskul = null;
 
@@ -145,6 +145,10 @@ class EkskulController extends Controller
         $user = $ekskul->user;
 
         $this->images->delete($ekskul->gambar);
+
+        foreach ($ekskul->fotos()->get() as $foto) {
+            $this->images->delete($foto->gambar);
+        }
 
         DB::transaction(function () use ($ekskul, $user): void {
             if ($user) {

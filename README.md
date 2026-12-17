@@ -14,11 +14,11 @@ Aplikasi hasil migrasi dari website statis `website-smk.zip` (HTML/CSS/JS + `api
 
 ## Fitur
 
-- **Website publik**: beranda, tentang, program keahlian, berita (filter + pencarian + detail), galeri (filter + lightbox), ekstrakurikuler (detail), kontak (form tersimpan ke DB), dark mode, dan responsif.
-- **Dashboard Admin** (`/admin`): statistik, berita, galeri, **akun ekstrakurikuler (admin membuat akun pengelola per ekskul; nama, kategori, deskripsi, dan foto ekskul diubah sendiri oleh pengelola lewat panel ekskul)**, **program keahlian/jurusan (tambah, ubah, hapus, upload logo & foto hero)**, **testimoni alumni (tambah, ubah, hapus, upload foto, atur urutan & status tampil)**, **halaman Tentang Kami (teks, foto, foto sambutan kepala sekolah, visi & misi, sejarah, fasilitas, struktur organisasi)**, **jadwal pelajaran (tambah, ubah, hapus per guru)**, guru & staf, data siswa, pengguna, pesan kontak, reset data. Tersedia menu **Lihat Website** di sidebar untuk melihat halaman publik tanpa logout, dan tombol **Dashboard** di navbar publik saat sudah login.
+- **Website publik**: beranda, tentang, program keahlian, berita (filter + pencarian + detail), galeri (filter + lightbox), ekstrakurikuler (detail lengkap: tentang, kegiatan rutin, prestasi, manfaat, info pembina/jadwal/status pendaftaran, galeri foto + lightbox), kontak (form tersimpan ke DB), dark mode, dan responsif.
+- **Dashboard Admin** (`/admin`): statistik, berita, galeri, **akun ekstrakurikuler (admin membuat akun pengelola per ekskul; seluruh konten ekskul—identitas, info pendaftaran, kegiatan rutin, prestasi, manfaat, foto/logo, dan galeri foto—diubah sendiri oleh pengelola lewat panel ekskul)**, **program keahlian/jurusan (tambah, ubah, hapus, upload logo & foto hero)**, **testimoni alumni (tambah, ubah, hapus, upload foto, atur urutan & status tampil)**, **halaman Tentang Kami (teks, foto, foto sambutan kepala sekolah, visi & misi, sejarah, fasilitas, struktur organisasi)**, **jadwal pelajaran (tambah, ubah, hapus per guru)**, guru & staf, data siswa, pengguna, pesan kontak, reset data. Tersedia menu **Lihat Website** di sidebar untuk melihat halaman publik tanpa logout, dan tombol **Dashboard** di navbar publik saat sudah login.
 - **Dashboard Guru** (`/guru`): input nilai, absensi, jadwal mengajar sendiri, data siswa, pengumuman.
 - **Dashboard Kepala Sekolah** (`/kepsek`): laporan akademik, monitoring guru/siswa, jadwal seluruh guru, approval berita, berita, pengumuman.
-- **Dashboard Ekskul** (`/panel-ekskul`): satu akun untuk satu ekskul. Pengelola mengubah nama, kategori, deskripsi, serta mengunggah foto/logo ekskul sendiri; tersedia menu Lihat Website dan Profil Saya.
+- **Dashboard Ekskul** (`/panel-ekskul`): satu akun untuk satu ekskul. Pengelola mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, foto/logo, serta mengelola **Galeri Foto** (unggah banyak foto sekaligus, ubah keterangan, hapus) yang tampil dengan lightbox di halaman publik; tersedia menu Lihat Website dan Profil Saya.
 - **Profil semua role** (`/profil`): ubah nama, email, jabatan, foto profil, dan password; foto dikompres otomatis. Bisa dibuka dari avatar di header dashboard atau tombol **Profil** di navbar publik.
 - **Ikon konsisten**: seluruh ikon UI memakai **Font Awesome 6**, tanpa emoji.
 - **Keamanan**: password ter-hash (bcrypt), CSRF, validasi server-side, rate limit login, middleware role, sanitasi HTML konten berita, upload gambar divalidasi + dikompresi (GD), security headers + HSTS saat HTTPS.
@@ -122,7 +122,7 @@ app/
   Http/Controllers/ProfileController.php  # profil semua role
   Http/Controllers/Admin|Guru|Kepsek|Ekskul/ # controller per role
   Http/Middleware/EnsureRole.php          # middleware role
-  Models/                                 # Berita, Galeri, Ekskul, Guru, Siswa, Nilai, Absensi, Pesan, Statistik, User
+  Models/                                 # Berita, Galeri, Ekskul, EkskulFoto, Guru, Siswa, Nilai, Absensi, Pesan, Statistik, User
   Services/ImageService.php               # upload + kompresi gambar
   Support/Html.php, DateInput.php         # sanitasi HTML & parsing tanggal Indonesia
 resources/
