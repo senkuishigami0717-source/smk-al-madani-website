@@ -14,6 +14,11 @@
                 <i class="fas fa-plus"></i> Tambah User
             </a>
         </div>
+        <p class="form-hint" style="margin: -6px 0 16px">
+            <i class="fas fa-circle-info"></i>
+            Akun pengelola ekstrakurikuler dikelola terpisah di menu
+            <a href="{{ route('admin.ekskul.index') }}">Akun Ekstrakurikuler</a>.
+        </p>
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>

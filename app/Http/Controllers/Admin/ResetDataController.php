@@ -12,6 +12,8 @@ use App\Models\Nilai;
 use App\Models\Pesan;
 use App\Models\Siswa;
 use App\Models\Testimoni;
+use App\Models\User;
+use App\Services\ImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +23,10 @@ use Illuminate\View\View;
 
 class ResetDataController extends Controller
 {
+    public function __construct(private readonly ImageService $images)
+    {
+    }
+
     public function show(): View
     {
         return view('admin.reset', [
@@ -51,6 +57,13 @@ class ResetDataController extends Controller
             Siswa::query()->delete();
             Berita::query()->delete();
             Galeri::query()->delete();
+
+            $akunEkskul = User::query()->where('role', 'ekskul')->get();
+            foreach ($akunEkskul as $akun) {
+                $this->images->delete($akun->foto);
+                $akun->delete();
+            }
+
             Ekskul::query()->delete();
             Guru::query()->delete();
             Testimoni::query()->delete();

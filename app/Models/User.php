@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -16,6 +17,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'ekskul_id',
         'jabatan',
         'status',
         'foto',
@@ -50,6 +52,11 @@ class User extends Authenticatable
         return $this->hasMany(Jadwal::class, 'guru_email', 'email');
     }
 
+    public function ekskul(): BelongsTo
+    {
+        return $this->belongsTo(Ekskul::class, 'ekskul_id');
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
@@ -68,6 +75,11 @@ class User extends Authenticatable
     public function isPengguna(): bool
     {
         return $this->role === 'pengguna';
+    }
+
+    public function isEkskul(): bool
+    {
+        return $this->role === 'ekskul';
     }
 
     public function getAvatarAttribute(): string
@@ -100,6 +112,7 @@ class User extends Authenticatable
             'admin' => route('admin.dashboard'),
             'guru' => route('guru.dashboard'),
             'kepsek' => route('kepsek.dashboard'),
+            'ekskul' => route('ekskul.dashboard'),
             default => route('home'),
         };
     }

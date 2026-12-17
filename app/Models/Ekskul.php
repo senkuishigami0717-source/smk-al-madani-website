@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\ClearsPublicCache;
 use App\Traits\HasSlug;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 class Ekskul extends Model
@@ -16,6 +17,19 @@ class Ekskul extends Model
     public function slugSource(): string
     {
         return 'nama';
+    }
+
+    public function user(): HasOne
+    {
+        return $this->hasOne(User::class, 'ekskul_id');
+    }
+
+    public function getProfilLengkapAttribute(): bool
+    {
+        return filled($this->nama)
+            && filled($this->kategori)
+            && filled($this->deskripsi)
+            && filled($this->gambar);
     }
 
     public function getGambarUrlAttribute(): string

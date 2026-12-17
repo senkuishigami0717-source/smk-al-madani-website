@@ -16,8 +16,15 @@ class UserController extends Controller
 {
     public function index(Request $request): View
     {
-        $users = User::query()->orderBy('role')->orderBy('nama')->paginate(20)->withQueryString();
-        $editing = $request->integer('edit') ? User::query()->find($request->integer('edit')) : null;
+        $users = User::query()
+            ->where('role', '!=', 'ekskul')
+            ->orderBy('role')
+            ->orderBy('nama')
+            ->paginate(20)
+            ->withQueryString();
+        $editing = $request->integer('edit')
+            ? User::query()->where('role', '!=', 'ekskul')->find($request->integer('edit'))
+            : null;
 
         return view('admin.pengguna', [
             'users' => $users,
@@ -40,6 +47,11 @@ class UserController extends Controller
 
     public function update(Request $request, User $user): RedirectResponse
     {
+        if ($user->isEkskul()) {
+            return redirect()->route('admin.ekskul.index')
+                ->withErrors(['user' => 'Akun ekskul dikelola melalui menu Akun Ekstrakurikuler.']);
+        }
+
         $data = $this->validated($request, $user);
 
         if (blank($data['password'] ?? null)) {
@@ -65,6 +77,11 @@ class UserController extends Controller
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
+        if ($user->isEkskul()) {
+            return redirect()->route('admin.ekskul.index')
+                ->withErrors(['user' => 'Akun ekskul dikelola melalui menu Akun Ekstrakurikuler.']);
+        }
+
         if ($user->is($request->user())) {
             return back()->withErrors(['user' => 'Anda tidak dapat menghapus akun sendiri.']);
         }

@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('nama', 150);
             $table->string('email', 100)->unique();
             $table->string('password');
-            $table->enum('role', ['admin', 'guru', 'kepsek', 'pengguna'])->default('pengguna')->index();
+            $table->enum('role', ['admin', 'guru', 'kepsek', 'pengguna', 'ekskul'])->default('pengguna')->index();
             $table->string('jabatan', 150)->nullable();
             $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
             $table->string('foto')->nullable();

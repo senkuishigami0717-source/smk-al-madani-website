@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\Ekskul;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class EkskulSeeder extends Seeder
 {
@@ -25,6 +27,22 @@ class EkskulSeeder extends Seeder
             Ekskul::query()->updateOrCreate(
                 ['nama' => $item['nama']],
                 $item
+            );
+        }
+
+        $englishClub = Ekskul::query()->where('nama', 'English Club')->first();
+
+        if ($englishClub) {
+            User::query()->updateOrCreate(
+                ['email' => 'ekskul@smkalmadani.sch.id'],
+                [
+                    'nama' => 'Pembina English Club',
+                    'password' => Hash::make('ekskul123'),
+                    'role' => 'ekskul',
+                    'ekskul_id' => $englishClub->id,
+                    'jabatan' => 'Pengelola English Club',
+                    'status' => 'aktif',
+                ]
             );
         }
     }

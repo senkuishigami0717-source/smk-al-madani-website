@@ -55,7 +55,7 @@
                         <div class="ekskul-info">
                             <span class="ekskul-badge {{ $item->kategori_slug }}">{{ $item->kategori_label }}</span>
                             <h3>{{ $item->nama }}</h3>
-                            <p>{{ $item->deskripsi }}</p>
+                            <p>{{ $item->deskripsi ?: 'Profil ekskul sedang dilengkapi.' }}</p>
                             <span class="ekskul-more">Lihat Detail <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </a>

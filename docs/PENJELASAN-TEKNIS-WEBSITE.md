@@ -84,17 +84,17 @@ HTML dikirim ke browser
 
 | Folder/file | Isi |
 |---|---|
-| `app/Http/Controllers/` | 32 controller: publik, admin, guru, kepsek, auth, profil |
+| `app/Http/Controllers/` | 34 controller: publik, admin, guru, kepsek, ekskul, auth, profil |
 | `app/Models/` | 14 model: Berita, Galeri, Ekskul, Jurusan, Guru, Siswa, Nilai, Absensi, Jadwal, Pesan, Statistik, Testimoni, Tentang, User |
 | `app/Http/Middleware/` | `EnsureRole` (hak akses) dan `SecurityHeaders` |
 | `app/Services/ImageService.php` | Upload + kompresi gambar |
 | `app/Traits/` | `HasSlug` (slug otomatis), `ClearsPublicCache` (hapus cache) |
 | `app/Support/` | `Html` (sanitasi HTML), `DateInput` (parsing tanggal Indonesia) |
-| `resources/views/` | 55 file Blade |
+| `resources/views/` | 57 file Blade |
 | `resources/css/` | `site.css`, `dashboard.css`, CSS asli |
 | `resources/js/` | `site.js`, `dashboard.js` (vanilla JS) |
-| `routes/web.php` | 105 rute |
-| `database/migrations/` | 14 migration |
+| `routes/web.php` | 110 rute |
+| `database/migrations/` | 15 migration |
 | `database/seeders/` | 12 seeder |
 | `public/` | Document root: `index.php`, aset build, gambar, upload |
 | `public/uploads/` | Foto berita, galeri, avatar, testimoni, tentang |
@@ -117,7 +117,7 @@ HTML dikirim ke browser
 
 | Kelompok | Tabel | Isi |
 |---|---|---|
-| Pengguna | `users` | Akun admin, guru, kepsek, pengguna |
+| Pengguna | `users` | Akun admin, guru, kepsek, pengguna, dan pengelola ekskul (kolom `ekskul_id` menautkan akun ke satu ekskul) |
 | Pengguna | `password_reset_tokens`, `sessions` | Reset password & sesi login |
 | Konten | `beritas` | Berita & pengumuman |
 | Konten | `galeris` | Foto galeri |
@@ -144,13 +144,14 @@ HTML dikirim ke browser
 | `absensis.guru_email` → `users.email` | Penanda guru pencatat (relasi logis) |
 | `jadwals.guru_email` → `users.email` | Jadwal milik guru tertentu |
 | `siswas.jurusan` → `jurusans.nama` | Relasi logis berdasarkan nama jurusan |
-| `users.role` | Menentukan peran: `admin`, `guru`, `kepsek`, `pengguna` |
+| `users.ekskul_id` → `ekskuls.id` | Satu akun pengelola terhubung ke satu ekskul |
+| `users.role` | Menentukan peran: `admin`, `guru`, `kepsek`, `pengguna`, `ekskul` |
 
 ### 5.4 Contoh isi database saat ini
 
 | Tabel | Jumlah baris |
 |---|---|
-| `users` | 4 |
+| `users` | 5 |
 | `beritas` | 3 |
 | `galeris` | 7 |
 | `ekskuls` | 9 |
@@ -353,7 +354,7 @@ Jika guru membuka `/admin`, middleware menolak dengan **403 Forbidden**.
 
 - Login memakai **session** (cookie), bukan token API.
 - Password disimpan dengan **bcrypt** (`Hash::make`).
-- Ada 4 role: `admin`, `guru`, `kepsek`, `pengguna`.
+- Ada 5 role: `admin`, `guru`, `kepsek`, `pengguna`, `ekskul`.
 - Setelah login, pengguna diarahkan ke dashboard sesuai role.
 - Middleware `role:...` membatasi akses per menu.
 - Guru hanya bisa mengedit nilai/absensi yang **ia input sendiri**.

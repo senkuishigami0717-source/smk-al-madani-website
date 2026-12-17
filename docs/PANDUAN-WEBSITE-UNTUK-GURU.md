@@ -56,9 +56,10 @@ Semua halaman dirancang **responsif**, artinya tampilannya menyesuaikan layar HP
 
 | Peran | Bisa melakukan |
 |---|---|
-| **Admin** | Mengelola seluruh isi website: berita, galeri, ekskul, program keahlian, testimoni alumni, halaman Tentang Kami, guru & staf, data siswa, jadwal pelajaran, akun pengguna, dan pesan kontak. |
+| **Admin** | Mengelola seluruh isi website: berita, galeri, akun pengelola ekskul, program keahlian, testimoni alumni, halaman Tentang Kami, guru & staf, data siswa, jadwal pelajaran, akun pengguna, dan pesan kontak. |
 | **Guru** | Input nilai, mencatat absensi, melihat jadwal mengajar, melihat data siswa, membuat pengumuman, dan mengubah profil sendiri. |
 | **Kepala Sekolah** | Melihat laporan akademik, memantau aktivitas guru, kehadiran siswa, dan seluruh jadwal pelajaran, menyetujui berita, membuat pengumuman, dan mengubah profil sendiri. |
+| **Pengelola Ekskul** | Login dengan akun yang dibuat admin, lalu mengubah nama, kategori, deskripsi, dan foto ekskul sendiri lewat panel ekskul; bisa juga mengubah profil sendiri. |
 | **Pengguna umum** | Melihat website dan mengubah profil sendiri. Tidak masuk ke panel manajemen. |
 
 Satu akun hanya bisa membuka menu sesuai perannya. Guru tidak bisa membuka menu admin, dan sebaliknya.
@@ -182,19 +183,34 @@ Guru tidak memakai menu ini, tetapi penting tahu ke mana harus mengajukan peruba
 |---|---|
 | **Kelola Berita** | Menambah, mengubah, menghapus berita dan pengumuman. |
 | **Kelola Galeri** | Mengunggah dan mengatur foto kegiatan. |
-| **Ekstrakurikuler** | Menambah dan mengubah data ekskul. |
+| **Akun Ekstrakurikuler** | Membuat ekskul baru beserta akun pengelolanya, membuat akun untuk ekskul yang sudah ada, serta mengatur email, password, dan status akun. Nama, kategori, deskripsi, dan foto ekskul diubah oleh pengelola lewat panel ekskul. |
 | **Program Keahlian** | Mengubah data jurusan, durasi, akreditasi, kuota, logo, dan foto. |
 | **Testimoni Alumni** | Menambah testimoni dan foto alumni. |
 | **Tentang Kami** | Mengubah teks profil, foto sekolah, **foto sambutan kepala sekolah di beranda**, visi & misi, sejarah, fasilitas, dan struktur organisasi. |
 | **Guru & Staff** | Mengelola daftar guru dan tenaga kependidikan yang tampil di website. |
 | **Data Siswa** | Menambah dan mengubah data siswa. |
 | **Jadwal Pelajaran** | Mengatur jadwal mengajar setiap guru: hari, jam, kelas, mapel, dan ruangan. |
-| **Kelola Pengguna** | Membuat akun, mengganti role, dan mereset password. |
+| **Kelola Pengguna** | Membuat akun admin, guru, kepala sekolah, dan pengguna; mengganti role dan mereset password. Akun ekskul dikelola di menu Akun Ekstrakurikuler. |
 | **Pesan Kontak** | Membaca pesan yang dikirim pengunjung lewat formulir kontak. |
 | **Kelola Statistik** | Mengubah angka statistik di beranda. |
 | **Reset Data** | Menghapus data contoh. **Hanya admin**, dan harus sangat hati-hati. |
 
-Jika guru ingin memperbarui berita, foto kegiatan, data ekskul, atau profil guru, ajukan ke admin/operator website.
+Jika guru ingin memperbarui berita, foto kegiatan, atau profil guru, ajukan ke admin/operator website. Untuk memperbarui nama, kategori, deskripsi, atau foto ekskul, ajukan ke pengelola ekskul masing-masing.
+
+### 7.1 Akun pengelola ekskul
+
+Setiap ekskul memiliki satu akun sendiri yang dibuat admin lewat menu **Akun Ekstrakurikuler**. Setelah akun dibuat, pengelola ekskul login di halaman **Login** dan otomatis masuk ke **Dashboard Ekskul** (`/panel-ekskul`).
+
+Di panel ekskul tersedia menu:
+
+| Menu | Untuk apa |
+|---|---|
+| **Dashboard** | Melihat ringkasan dan kelengkapan profil ekskul. |
+| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, dan mengunggah foto/logo ekskul. |
+| **Profil Saya** | Mengubah nama akun, email, foto profil, dan password. |
+| **Lihat Website** | Membuka halaman publik di tab baru tanpa logout. |
+
+Perubahan yang disimpan di **Profil Ekskul** langsung tampil di halaman publik `/ekskul`. Jika lupa password, admin dapat mereset password akun ekskul lewat menu **Akun Ekstrakurikuler**.
 
 ---
 

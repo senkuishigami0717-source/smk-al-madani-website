@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Ekskul as EkskulPanel;
 use App\Http\Controllers\Guru;
 use App\Http\Controllers\Kepsek;
 use App\Http\Controllers\ProfileController;
@@ -146,7 +147,9 @@ Route::prefix('admin')
 
         Route::get('/ekskul', [Admin\EkskulController::class, 'index'])->name('ekskul.index');
         Route::post('/ekskul', [Admin\EkskulController::class, 'store'])->name('ekskul.store');
-        Route::put('/ekskul/{ekskul}', [Admin\EkskulController::class, 'update'])->name('ekskul.update');
+        Route::post('/ekskul/{ekskul}/akun', [Admin\EkskulController::class, 'storeAccount'])->name('ekskul.akun.store');
+        Route::put('/ekskul/{ekskul}/akun', [Admin\EkskulController::class, 'updateAccount'])->name('ekskul.akun.update');
+        Route::delete('/ekskul/{ekskul}/akun', [Admin\EkskulController::class, 'destroyAccount'])->name('ekskul.akun.destroy');
         Route::delete('/ekskul/{ekskul}', [Admin\EkskulController::class, 'destroy'])->name('ekskul.destroy');
 
         Route::get('/jurusan', [Admin\JurusanController::class, 'index'])->name('jurusan.index');
@@ -244,4 +247,19 @@ Route::prefix('kepsek')
 
         Route::get('/pengumuman', [Kepsek\PengumumanController::class, 'index'])->name('pengumuman.index');
         Route::post('/pengumuman', [Kepsek\PengumumanController::class, 'store'])->name('pengumuman.store');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Pengelola ekstrakurikuler (satu akun per ekskul)
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('panel-ekskul')
+    ->name('ekskul.')
+    ->middleware(['auth', 'role:ekskul'])
+    ->group(function (): void {
+        Route::get('/', [EkskulPanel\DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profil', [EkskulPanel\ProfilController::class, 'edit'])->name('profil.edit');
+        Route::put('/profil', [EkskulPanel\ProfilController::class, 'update'])->name('profil.update');
     });

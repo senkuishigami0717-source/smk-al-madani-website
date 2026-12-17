@@ -48,6 +48,26 @@
         background: #9333ea;
     }
 
+    .ekskul-sidebar {
+        background: #0f766e;
+    }
+
+    .ekskul-sidebar .sidebar-menu a.active {
+        background: #134e4a;
+    }
+
+    .ekskul-sidebar .sidebar-menu a.active .menu-icon {
+        color: #fde68a;
+    }
+
+    .admin-user-avatar.ekskul {
+        background: #0f766e;
+    }
+
+    .welcome-ekskul {
+        background: linear-gradient(135deg, #0f766e, #14b8a6) !important;
+    }
+
     .welcome-kepsek {
         background: linear-gradient(135deg, #581c87, #9333ea) !important;
     }
@@ -266,6 +286,11 @@
         border-color: #581c87;
     }
 
+    .admin-body:has(.ekskul-sidebar) .admin-pagination .active {
+        background: #0f766e;
+        border-color: #0f766e;
+    }
+
     /* Small toolbar above tables (search / filters). */
     .admin-filter-form {
         display: flex;
@@ -333,6 +358,14 @@
 
     .admin-body:has(.kepsek-sidebar) .admin-filter-form button:hover {
         background: #3b0764;
+    }
+
+    .admin-body:has(.ekskul-sidebar) .admin-filter-form button {
+        background: #0f766e;
+    }
+
+    .admin-body:has(.ekskul-sidebar) .admin-filter-form button:hover {
+        background: #115e59;
     }
 
     .admin-card + .admin-card {
@@ -459,6 +492,10 @@
         color: #581c87;
     }
 
+    .admin-body:has(.ekskul-sidebar) .admin-user-link:hover .admin-user-info h4 {
+        color: #0f766e;
+    }
+
     .profile-photo-row {
         display: flex;
         align-items: center;
@@ -529,6 +566,73 @@
     .label-icon {
         color: #1e3a8a;
         margin-right: 6px;
+    }
+
+    /* ============ PANEL EKSKUL ============ */
+    .ekskul-photo-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+    }
+
+    .ekskul-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 16px;
+        border: 3px solid #0f766e;
+        background: #f9fafb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+    .ekskul-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .profil-checklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .profil-checklist li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .profil-checklist li i {
+        width: 18px;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .profil-checklist li.done {
+        color: #15803d;
+    }
+
+    .profil-checklist li.todo {
+        color: #b45309;
+    }
+
+    @media (max-width: 768px) {
+        .ekskul-photo {
+            width: 96px;
+            height: 96px;
+        }
     }
 
     /* ============ CHART ============ */

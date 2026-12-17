@@ -32,7 +32,7 @@
                         <h2>
                             <i class="fas fa-book-open text-green-600"></i> Tentang Ekskul
                         </h2>
-                        <p>{{ $ekskul->deskripsi }}</p>
+                        <p>{{ $ekskul->deskripsi ?: 'Profil ekskul ini sedang dilengkapi oleh pengelola.' }}</p>
                     </div>
 
                     <div class="jurusan-block">

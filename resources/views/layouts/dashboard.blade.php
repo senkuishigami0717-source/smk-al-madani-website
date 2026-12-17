@@ -21,28 +21,33 @@
         $isAdmin = $role === 'admin';
         $isGuru = $role === 'guru';
         $isKepsek = $role === 'kepsek';
+        $isEkskul = $role === 'ekskul';
         $isPengguna = $role === 'pengguna';
         $currentSection = $section ?? 'dashboard';
 
         $sidebarClass = match ($role) {
             'guru' => 'guru-sidebar',
             'kepsek' => 'kepsek-sidebar',
+            'ekskul' => 'ekskul-sidebar',
             default => '',
         };
         $avatarClass = match ($role) {
             'guru' => 'guru',
             'kepsek' => 'kepsek',
+            'ekskul' => 'ekskul',
             default => '',
         };
         $panelName = match ($role) {
             'guru' => 'Guru Panel',
             'kepsek' => 'Kepala Sekolah Panel',
+            'ekskul' => 'Panel Ekstrakurikuler',
             'pengguna' => 'Panel Pengguna',
             default => 'Admin Panel',
         };
         $defaultJabatan = match ($role) {
             'guru' => 'Guru',
             'kepsek' => 'Kepala Sekolah',
+            'ekskul' => 'Pengelola Ekskul',
             'pengguna' => 'Pengguna',
             default => 'Administrator',
         };
@@ -87,10 +92,15 @@
                         ['section' => 'berita', 'route' => 'kepsek.berita.index', 'icon' => 'fa-newspaper', 'label' => 'Semua Berita'],
                         ['section' => 'pengumuman', 'route' => 'kepsek.pengumuman.index', 'icon' => 'fa-bullhorn', 'label' => 'Buat Pengumuman'],
                     ]
-                    : [
-                        $profileMenu,
-                        $websiteMenu,
-                    ]));
+                    : ($isEkskul
+                        ? [
+                            ['section' => 'dashboard', 'route' => 'ekskul.dashboard', 'icon' => 'fa-th-large', 'label' => 'Dashboard'],
+                            ['section' => 'profil-ekskul', 'route' => 'ekskul.profil.edit', 'icon' => 'fa-running', 'label' => 'Profil Ekskul'],
+                        ]
+                        : [
+                            $profileMenu,
+                            $websiteMenu,
+                        ])));
 
         if (! $isPengguna) {
             $menus[] = $profileMenu;

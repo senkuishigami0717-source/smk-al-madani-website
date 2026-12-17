@@ -20,7 +20,7 @@
 | Build | Vite **7.3.8** |
 | JS | Vanilla JavaScript |
 | Ikon | Font Awesome **6.5.1** |
-| Auth | Session + 4 role |
+| Auth | Session + 5 role |
 | Hosting | Shared hosting PHP 8.2 + MySQL |
 
 ---
@@ -28,9 +28,9 @@
 ## Angka proyek
 
 - **22 tabel** database
-- **14 migration**, **12 seeder**
-- **32 controller**, **14 model**, **55 view**
-- **105 rute**
+- **15 migration**, **12 seeder**
+- **34 controller**, **14 model**, **57 view**
+- **110 rute**
 
 ---
 
@@ -64,7 +64,7 @@ Build tool untuk menggabungkan dan mengecilkan CSS/JS.
 Eloquent. Contoh: model `Berita` mewakili tabel `beritas`.
 
 **10. Autentikasinya?**
-Session guard bawaan Laravel, login custom, 4 role: admin, guru, kepsek, pengguna.
+Session guard bawaan Laravel, login custom, 5 role: admin, guru, kepsek, pengguna, ekskul.
 
 **11. Ada API-nya?**
 Tidak. Ini aplikasi monolitik server-side, bukan SPA.

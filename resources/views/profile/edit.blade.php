@@ -5,12 +5,14 @@
         $accent = match ($user->role) {
             'guru' => '#15803d',
             'kepsek' => '#581c87',
+            'ekskul' => '#0f766e',
             default => '#1e3a8a',
         };
         $roleLabel = match ($user->role) {
             'admin' => 'Administrator',
             'guru' => 'Guru',
             'kepsek' => 'Kepala Sekolah',
+            'ekskul' => 'Pengelola Ekskul',
             default => 'Pengguna',
         };
     @endphp
