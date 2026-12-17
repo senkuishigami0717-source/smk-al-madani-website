@@ -94,7 +94,7 @@ HTML dikirim ke browser
 | `resources/css/` | `site.css`, `dashboard.css`, CSS asli |
 | `resources/js/` | `site.js`, `dashboard.js` (vanilla JS) |
 | `routes/web.php` | 105 rute |
-| `database/migrations/` | 13 migration |
+| `database/migrations/` | 14 migration |
 | `database/seeders/` | 12 seeder |
 | `public/` | Document root: `index.php`, aset build, gambar, upload |
 | `public/uploads/` | Foto berita, galeri, avatar, testimoni, tentang |
@@ -124,7 +124,7 @@ HTML dikirim ke browser
 | Konten | `ekskuls` | Ekstrakurikuler |
 | Konten | `jurusans` | Program keahlian (MPLB, PPLG, PH) |
 | Konten | `testimonis` | Testimoni alumni |
-| Konten | `tentangs` | Isi halaman Tentang Kami |
+| Konten | `tentangs` | Isi halaman Tentang Kami dan foto sambutan kepala sekolah di beranda |
 | Konten | `statistiks` | Angka statistik beranda |
 | Akademik | `siswas` | Data siswa |
 | Akademik | `gurus` | Guru & staf |

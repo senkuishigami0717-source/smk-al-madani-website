@@ -28,7 +28,7 @@
 ## Angka proyek
 
 - **22 tabel** database
-- **13 migration**, **12 seeder**
+- **14 migration**, **12 seeder**
 - **32 controller**, **14 model**, **55 view**
 - **105 rute**
 

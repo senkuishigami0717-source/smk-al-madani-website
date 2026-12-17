@@ -53,6 +53,23 @@
 
         <div class="admin-card">
             <div class="admin-card-header">
+                <h3><i class="fas fa-user-tie" style="color: #f59e0b; margin-right: 8px"></i> Foto Sambutan Kepala Sekolah</h3>
+            </div>
+
+            <div class="admin-form-group">
+                <label for="tentangFotoKepsekFile">Ganti Foto Kepala Sekolah</label>
+                <input type="file" id="tentangFotoKepsekFile" name="foto_kepsek_file" accept="image/*" data-preview="tentangFotoKepsekPreview" />
+                <span class="form-hint">Foto ini tampil pada bagian "Sambutan Kepala Sekolah" di halaman beranda. Rasio yang disarankan 3:4 (contoh 600 x 800 px).</span>
+                <span class="form-hint">Atau isi path manual:</span>
+                <input type="text" id="tentangFotoKepsek" name="foto_kepsek" value="{{ old('foto_kepsek', $tentang->foto_kepsek) }}" placeholder="images/kepala-sekolah.jpg" maxlength="255" />
+                <div id="tentangFotoKepsekPreview">
+                    <img src="{{ $tentang->foto_kepsek_url }}" alt="Preview foto kepala sekolah" class="preview-image" />
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-card-header">
                 <h3><i class="fas fa-timeline" style="color: #f97316; margin-right: 8px"></i> Sejarah Singkat</h3>
             </div>
 

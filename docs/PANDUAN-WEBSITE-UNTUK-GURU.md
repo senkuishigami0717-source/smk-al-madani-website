@@ -183,7 +183,7 @@ Guru tidak memakai menu ini, tetapi penting tahu ke mana harus mengajukan peruba
 | **Ekstrakurikuler** | Menambah dan mengubah data ekskul. |
 | **Program Keahlian** | Mengubah data jurusan, durasi, akreditasi, kuota, logo, dan foto. |
 | **Testimoni Alumni** | Menambah testimoni dan foto alumni. |
-| **Tentang Kami** | Mengubah teks profil, visi & misi, sejarah, fasilitas, dan struktur organisasi. |
+| **Tentang Kami** | Mengubah teks profil, foto sekolah, **foto sambutan kepala sekolah di beranda**, visi & misi, sejarah, fasilitas, dan struktur organisasi. |
 | **Guru & Staff** | Mengelola daftar guru dan tenaga kependidikan yang tampil di website. |
 | **Data Siswa** | Menambah dan mengubah data siswa. |
 | **Jadwal Pelajaran** | Mengatur jadwal mengajar setiap guru: hari, jam, kelas, mapel, dan ruangan. |

@@ -53,8 +53,9 @@ class PublicController extends Controller
             600,
             fn () => Testimoni::query()->aktif()->orderBy('urutan')->orderBy('id')->get()
         );
+        $tentang = Cache::remember('tentang.content', 600, fn () => Tentang::current());
 
-        return view('public.home', compact('statistik', 'berita', 'galeri', 'ekskul', 'guru', 'jurusan', 'testimoni'));
+        return view('public.home', compact('statistik', 'berita', 'galeri', 'ekskul', 'guru', 'jurusan', 'testimoni', 'tentang'));
     }
 
     public function tentang(): View

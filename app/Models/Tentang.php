@@ -14,6 +14,7 @@ class Tentang extends Model
         'judul',
         'paragraf',
         'gambar',
+        'foto_kepsek',
         'visi',
         'misi',
         'sejarah',
@@ -57,6 +58,19 @@ class Tentang extends Model
      *
      * @return array<int, string>
      */
+    public function getFotoKepsekUrlAttribute(): string
+    {
+        if (blank($this->foto_kepsek)) {
+            return asset('images/kepala-sekolah.jpg');
+        }
+
+        if (Str::startsWith($this->foto_kepsek, ['http://', 'https://'])) {
+            return $this->foto_kepsek;
+        }
+
+        return asset($this->foto_kepsek);
+    }
+
     public function getParagrafListAttribute(): array
     {
         $text = trim((string) $this->paragraf);
@@ -75,6 +89,7 @@ class Tentang extends Model
         return [
             'judul' => 'Tentang SMK AL-MADANI',
             'gambar' => 'images/hero-1.jpg',
+            'foto_kepsek' => 'images/kepala-sekolah.jpg',
             'paragraf' => <<<'TEXT'
 SMK Al-Madani Garut adalah sekolah menengah kejuruan swasta yang berlokasi di Jalan Raya Samarang No. 28, Kecamatan Samarang, Kabupaten Garut, Jawa Barat. Sekolah ini berdiri dengan tujuan mencetak generasi muda yang berkarakter, kuat, dan cerdas.
 

@@ -103,7 +103,7 @@
                 <div class="photo-layer layer-1"></div>
                 <div class="photo-layer layer-2"></div>
                 <div class="photo-main">
-                    <img src="{{ asset('images/kepala-sekolah.jpg') }}" alt="Kepala Sekolah" loading="lazy" decoding="async" />
+                    <img src="{{ $tentang->foto_kepsek_url }}" alt="Kepala Sekolah" loading="lazy" decoding="async" />
                 </div>
             </div>
             <div class="principal-text reveal">
