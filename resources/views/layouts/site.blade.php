@@ -52,7 +52,7 @@
             'logo' => asset('images/logo.png'),
             'image' => asset($site['og_image']),
             'description' => $site['description'],
-            'telephone' => $site['phone_alt'],
+            'telephone' => $site['phone'],
             'email' => $site['email'],
             'address' => [
                 '@type' => 'PostalAddress',

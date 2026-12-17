@@ -18,7 +18,11 @@
                 <div class="info-card reveal">
                     <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
                     <h4>Telepon</h4>
-                    <p>{{ $site['phone'] }}<br />{{ $site['phone_alt'] }}</p>
+                    <p>
+                        Telp: <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">{{ $site['phone'] }}</a><br />
+                        WA: <a href="https://wa.me/{{ $site['whatsapp'] }}" target="_blank" rel="noopener">{{ $site['phone_alt'] }}</a><br />
+                        HP/WA: <a href="https://wa.me/{{ $site['whatsapp_hp'] }}" target="_blank" rel="noopener">{{ $site['phone_hp'] }}</a>
+                    </p>
                 </div>
                 <div class="info-card reveal">
                     <div class="info-icon"><i class="fas fa-envelope"></i></div>
@@ -192,6 +196,18 @@
                     <div class="sosmed-icon"><i class="fab fa-whatsapp"></i></div>
                     <h4>WhatsApp</h4>
                     <p>{{ $site['phone_alt'] }}</p>
+                </a>
+                <a
+                    href="https://wa.me/{{ $site['whatsapp_hp'] }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="sosmed-card reveal"
+                    style="--brand: #25d366"
+                    aria-label="HP/WA {{ $site['name'] }}"
+                >
+                    <div class="sosmed-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h4>HP/WA</h4>
+                    <p>{{ $site['phone_hp'] }}</p>
                 </a>
             </div>
         </div>

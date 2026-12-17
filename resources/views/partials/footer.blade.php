@@ -33,6 +33,14 @@
                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone']) }}">{{ $site['phone'] }}</a>
             </p>
             <p>
+                <i class="fab fa-whatsapp" style="color: #f97316; margin-right: 8px"></i>
+                <a href="https://wa.me/{{ $site['whatsapp'] }}" target="_blank" rel="noopener noreferrer">WA: {{ $site['phone_alt'] }}</a>
+            </p>
+            <p>
+                <i class="fas fa-mobile-screen-button" style="color: #f97316; margin-right: 8px"></i>
+                <a href="https://wa.me/{{ $site['whatsapp_hp'] }}" target="_blank" rel="noopener noreferrer">HP/WA: {{ $site['phone_hp'] }}</a>
+            </p>
+            <p>
                 <i class="fas fa-envelope" style="color: #f97316; margin-right: 8px"></i>
                 <a href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a>
             </p>
