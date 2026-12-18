@@ -178,7 +178,7 @@ class Ekskul extends Model
     public function getGambarUrlAttribute(): string
     {
         if (blank($this->gambar)) {
-            return asset('images/ekskul/english-club.png');
+            return asset('images/logo.png');
         }
 
         if (Str::startsWith($this->gambar, ['http://', 'https://'])) {

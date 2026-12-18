@@ -7,6 +7,10 @@
 @section('content')
     @php
         $fotos = $ekskul->fotos;
+        $heroCover = $fotos->first()?->gambar_url;
+        $heroBackground = $heroCover
+            ? "linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(17, 24, 39, 0.9)), url('".e($heroCover)."')"
+            : 'linear-gradient(135deg, '.e($ekskul->warna_hero).', #111827)';
         $statusTampil = $ekskul->status_tampil;
         $bolehDaftar = $statusTampil !== 'Tutup Pendaftaran';
         $pakaiLinkEksternal = $bolehDaftar && filled($ekskul->kontak_pendaftaran);
@@ -15,9 +19,9 @@
 
     <!-- HERO EKSKUL -->
     <section
-        class="jurusan-hero"
+        class="jurusan-hero ekskul-hero"
         id="ekskulHero"
-        style="background-image: linear-gradient(135deg, {{ $ekskul->warna_hero }}, #111827)"
+        style="background-image: {!! $heroBackground !!}"
     >
         <div class="jurusan-hero-overlay"></div>
         <div class="jurusan-hero-content">
@@ -27,6 +31,27 @@
             <span class="jurusan-hero-badge">EKSTRAKURIKULER</span>
             <h1>{{ $ekskul->nama }}</h1>
             <p>{{ $ekskul->kategori }}</p>
+
+            @if ($fotos->isNotEmpty())
+                <div class="ekskul-hero-galeri" aria-label="Foto kegiatan {{ $ekskul->nama }}">
+                    @foreach ($fotos->take(4) as $foto)
+                        <button
+                            type="button"
+                            class="ekskul-hero-thumb"
+                            data-lightbox="{{ $foto->gambar_url }}"
+                            data-caption="{{ $foto->keterangan ?: 'Kegiatan '.$ekskul->nama }}"
+                            aria-label="Lihat foto kegiatan {{ $ekskul->nama }}"
+                        >
+                            <img src="{{ $foto->gambar_url }}" alt="{{ $foto->keterangan ?: 'Kegiatan '.$ekskul->nama }}" loading="lazy" />
+                        </button>
+                    @endforeach
+                    @if ($fotos->count() > 4)
+                        <a href="#galeri-ekskul" class="ekskul-hero-thumb ekskul-hero-thumb-more" aria-label="Lihat semua foto kegiatan">
+                            +{{ $fotos->count() - 4 }}
+                        </a>
+                    @endif
+                </div>
+            @endif
         </div>
     </section>
 
@@ -77,7 +102,7 @@
                     </div>
 
                     @if ($fotos->isNotEmpty())
-                        <div class="jurusan-block">
+                        <div class="jurusan-block" id="galeri-ekskul">
                             <h2>
                                 <i class="fas fa-images text-teal-600"></i> Galeri Kegiatan
                             </h2>

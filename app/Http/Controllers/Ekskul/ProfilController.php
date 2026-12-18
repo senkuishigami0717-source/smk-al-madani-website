@@ -70,7 +70,7 @@ class ProfilController extends Controller
             $data['gambar'] = $this->images->store($request->file('gambar_file'), 'uploads/ekskul');
         } else {
             $manual = trim((string) ($data['gambar'] ?? ''));
-            $data['gambar'] = $manual !== '' ? $manual : ($ekskul->gambar ?: 'images/ekskul/english-club.png');
+            $data['gambar'] = $manual !== '' ? $manual : ($ekskul->gambar ?: 'images/logo.png');
         }
 
         $ekskul->update([

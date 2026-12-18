@@ -2,6 +2,8 @@
    SMK AL-MADANI GARUT — Dashboard behaviour
    ===================================================== */
 
+import { initPasswordToggles } from './password-toggle';
+
 const ready = (callback) => {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', callback, { once: true });
@@ -11,6 +13,8 @@ const ready = (callback) => {
 };
 
 ready(() => {
+    initPasswordToggles();
+
     // ---------- Sidebar ----------
     const menuToggle = document.getElementById('adminMenuToggle');
     const sidebar = document.getElementById('adminSidebar');

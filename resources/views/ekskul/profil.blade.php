@@ -21,7 +21,7 @@
                     <div class="admin-form-group" style="margin-bottom: 0">
                         <label for="ekskulGambarFile">Ganti Foto / Logo Ekskul</label>
                         <input type="file" id="ekskulGambarFile" name="gambar_file" accept="image/jpeg,image/png,image/webp" data-preview="ekskulGambarPreview" />
-                        <span class="form-hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB dan otomatis dikompres. Biarkan kosong jika tidak ingin mengganti foto.</span>
+                        <span class="form-hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB dan otomatis dikompres. Foto ini tampil sebagai logo di banner halaman ekskul. Biarkan kosong jika tidak ingin mengganti foto.</span>
                     </div>
                     <div id="ekskulGambarPreview"></div>
                 </div>

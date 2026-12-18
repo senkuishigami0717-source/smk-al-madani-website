@@ -156,7 +156,10 @@ class EkskulAccountTest extends TestCase
             ->assertSee('Buka Pendaftaran')
             ->assertSee('Latihan rutin mingguan')
             ->assertSee('Mengembangkan Bakat')
-            ->assertDontSee('Galeri Kegiatan');
+            ->assertSee(asset('images/logo.png'), false)
+            ->assertSee('src="'.asset('images/logo.png').'" alt="Logo Pramuka"', false)
+            ->assertDontSee('Galeri Kegiatan')
+            ->assertDontSee('ekskul-hero-galeri', false);
     }
 
     public function test_extracurricular_user_can_manage_own_gallery_photos(): void
@@ -198,6 +201,9 @@ class EkskulAccountTest extends TestCase
         $this->get(route('ekskul.show', $ekskul->slug))
             ->assertOk()
             ->assertSee('Galeri Kegiatan')
+            ->assertSee('ekskul-hero-galeri', false)
+            ->assertSee('ekskul-hero-thumb', false)
+            ->assertSee('data-lightbox="'.asset($fotos[0]->gambar).'"', false)
             ->assertSee(asset($fotos[0]->gambar), false);
 
         $foto = $fotos->first();

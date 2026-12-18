@@ -11,7 +11,7 @@
             <div class="admin-form-group">
                 <label for="galeriFoto">Pilih Foto (bisa lebih dari satu)</label>
                 <input type="file" id="galeriFoto" name="foto[]" accept="image/jpeg,image/png,image/webp" multiple required />
-                <span class="form-hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB per foto dan otomatis dikompres. Maksimal 10 foto sekali unggah, total {{ $maxFoto }} foto per ekskul.</span>
+                <span class="form-hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB per foto dan otomatis dikompres. Maksimal 10 foto sekali unggah, total {{ $maxFoto }} foto per ekskul. Foto pertama otomatis menjadi latar banner halaman ekskul.</span>
             </div>
             <div class="admin-form-group">
                 <label for="galeriKeterangan">Keterangan (opsional)</label>

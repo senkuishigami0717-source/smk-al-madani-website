@@ -18,8 +18,8 @@ Aplikasi hasil migrasi dari website statis `website-smk.zip` (HTML/CSS/JS + `api
 - **Dashboard Admin** (`/admin`): statistik, berita, galeri, **akun ekstrakurikuler (admin membuat akun pengelola per ekskul; seluruh konten ekskul—identitas, info pendaftaran, kegiatan rutin, prestasi, manfaat, foto/logo, dan galeri foto—diubah sendiri oleh pengelola lewat panel ekskul)**, **program keahlian/jurusan (tambah, ubah, hapus, upload logo & foto hero)**, **testimoni alumni (tambah, ubah, hapus, upload foto, atur urutan & status tampil)**, **halaman Tentang Kami (teks, foto, foto sambutan kepala sekolah, visi & misi, sejarah, fasilitas, struktur organisasi)**, **jadwal pelajaran (tambah, ubah, hapus per guru)**, guru & staf, data siswa, pengguna, pesan kontak, reset data. Tersedia menu **Lihat Website** di sidebar untuk melihat halaman publik tanpa logout, dan tombol **Dashboard** di navbar publik saat sudah login.
 - **Dashboard Guru** (`/guru`): input nilai, absensi, jadwal mengajar sendiri, data siswa, pengumuman.
 - **Dashboard Kepala Sekolah** (`/kepsek`): laporan akademik, monitoring guru/siswa, jadwal seluruh guru, approval berita, berita, pengumuman.
-- **Dashboard Ekskul** (`/panel-ekskul`): satu akun untuk satu ekskul. Pengelola mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, foto/logo, serta mengelola **Galeri Foto** (unggah banyak foto sekaligus, ubah keterangan, hapus) yang tampil dengan lightbox di halaman publik; tersedia menu Lihat Website dan Profil Saya.
-- **Profil semua role** (`/profil`): ubah nama, email, jabatan, foto profil, dan password; foto dikompres otomatis. Bisa dibuka dari avatar di header dashboard atau tombol **Profil** di navbar publik.
+- **Dashboard Ekskul** (`/panel-ekskul`): satu akun untuk satu ekskul. Pengelola mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, foto/logo, serta mengelola **Galeri Foto** (unggah banyak foto sekaligus, ubah keterangan, hapus) yang tampil dengan lightbox di halaman publik. Foto galeri pertama otomatis menjadi latar banner halaman ekskul dan thumbnail foto tampil di banner; tersedia menu Lihat Website dan Profil Saya.
+- **Profil semua role** (`/profil`): ubah nama, email, jabatan, foto profil, dan password; foto dikompres otomatis. Bisa dibuka dari avatar di header dashboard atau tombol **Profil** di navbar publik. Semua kolom password memiliki tombol **tampilkan/sembunyikan password** (ikon mata).
 - **Ikon konsisten**: seluruh ikon UI memakai **Font Awesome 6**, tanpa emoji.
 - **Keamanan**: password ter-hash (bcrypt), CSRF, validasi server-side, rate limit login, middleware role, sanitasi HTML konten berita, upload gambar divalidasi + dikompresi (GD), security headers + HSTS saat HTTPS.
 - **SEO/berbagi**: slug ramah untuk berita/ekskul/jurusan, redirect 301 dari URL `.html` lama, canonical, meta description, Open Graph/Twitter Card + gambar 1200×630, JSON-LD `School` & `NewsArticle`, `sitemap.xml` dinamis, `robots.txt` dinamis.
@@ -129,6 +129,7 @@ resources/
   css/site.css, dashboard.css             # entry Tailwind (import CSS asli)
   css/site-original.css, dashboard-original.css
   js/site.js, dashboard.js                # progressive enhancement
+  js/password-toggle.js                   # tombol tampilkan/sembunyikan password
   views/layouts/site.blade.php            # layout publik
   views/layouts/dashboard.blade.php       # layout dashboard (menu per role)
   views/profile/edit.blade.php            # form profil bersama

@@ -1296,3 +1296,48 @@
     }
 }
 
+
+@layer components {
+    /* Tombol tampilkan / sembunyikan password */
+    .password-field {
+        position: relative;
+        display: block;
+    }
+
+    .password-field > input {
+        padding-right: 48px;
+    }
+
+    .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        transform: translateY(-50%);
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #6b7280;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .password-toggle:hover {
+        background: rgba(107, 114, 128, 0.12);
+        color: #1f2937;
+    }
+
+    .password-toggle:focus-visible {
+        outline: 2px solid #1e3a8a;
+        outline-offset: 1px;
+    }
+
+    .password-toggle[aria-pressed="true"] {
+        color: #1e3a8a;
+    }
+}

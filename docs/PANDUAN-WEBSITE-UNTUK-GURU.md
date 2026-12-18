@@ -206,14 +206,16 @@ Di panel ekskul tersedia menu:
 | Menu | Untuk apa |
 |---|---|
 | **Dashboard** | Melihat ringkasan ekskul, jumlah foto galeri, status pendaftaran, dan checklist kelengkapan profil. |
-| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, serta foto/logo ekskul. |
-| **Galeri Foto** | Mengunggah foto kegiatan (bisa beberapa sekaligus), mengubah keterangan tiap foto, dan menghapus foto. |
+| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, serta foto/logo ekskul. Foto/logo tampil di banner halaman ekskul. |
+| **Galeri Foto** | Mengunggah foto kegiatan (bisa beberapa sekaligus), mengubah keterangan tiap foto, dan menghapus foto. Foto pertama otomatis menjadi latar banner, dan thumbnail foto tampil di banner halaman ekskul. |
 | **Profil Saya** | Mengubah nama akun, email, foto profil, dan password. |
 | **Lihat Website** | Membuka halaman publik di tab baru tanpa logout. |
 
 **Ketentuan teks daftar di Profil Ekskul:** isian Kegiatan Rutin, Prestasi, dan Manfaat ditulis satu poin per baris. Jika dikosongkan, halaman publik memakai daftar bawaan (contoh: "Latihan rutin mingguan").
 
-**Ketentuan Galeri Foto:** format JPG, PNG, atau WEBP, maksimal 5 MB per foto (otomatis dikompres), maksimal 10 foto sekali unggah, dan total 40 foto per ekskul. Foto yang diunggah tampil di bagian **Galeri Kegiatan** halaman publik `/ekskul/{nama}` dengan lightbox.
+**Ketentuan Galeri Foto:** format JPG, PNG, atau WEBP, maksimal 5 MB per foto (otomatis dikompres), maksimal 10 foto sekali unggah, dan total 40 foto per ekskul. Foto yang diunggah tampil di bagian **Galeri Kegiatan** halaman publik `/ekskul/{nama}` dengan lightbox. Foto galeri pertama otomatis menjadi latar banner, dan hingga 4 thumbnail foto tampil di banner agar halaman ekskul langsung terlihat hidup.
+
+**Tombol tampilkan password:** di semua kolom password (login, profil, dan panel admin) tersedia ikon mata untuk menampilkan atau menyembunyikan password yang sedang diketik.
 
 **Link pendaftaran:** tombol "Daftar Sekarang" di halaman publik mengarah ke link pendaftaran (misalnya `https://wa.me/6282114810277` atau Instagram ekskul). Jika dikosongkan, tombol mengarah ke halaman **Kontak**. Jika status pendaftaran dipilih **Tutup Pendaftaran**, tombol berubah menjadi "Hubungi Kami" dan pendaftar diarahkan menghubungi sekolah.
 

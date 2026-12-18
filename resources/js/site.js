@@ -3,6 +3,8 @@
    Server-rendered data, progressive enhancement only.
    ===================================================== */
 
+import { initPasswordToggles } from './password-toggle';
+
 const onReady = (callback) => {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', callback, { once: true });
@@ -12,6 +14,8 @@ const onReady = (callback) => {
 };
 
 onReady(() => {
+    initPasswordToggles();
+
     // ---------- Loading screen (home page only) ----------
     const loadingScreen = document.getElementById('loadingScreen');
     if (loadingScreen) {
