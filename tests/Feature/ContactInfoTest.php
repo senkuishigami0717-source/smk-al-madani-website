@@ -40,17 +40,17 @@ class ContactInfoTest extends TestCase
         }
     }
 
-    public function test_second_hp_number_uses_phone_icon_card_instead_of_whatsapp_icon(): void
+    public function test_second_hp_number_card_is_removed_from_social_media_section(): void
     {
         $html = (string) $this->get(route('kontak'))->assertOk()->getContent();
 
-        $this->assertStringContainsString('href="tel:082216608244"', $html);
-        $this->assertStringContainsString('<div class="sosmed-icon"><i class="fas fa-phone-alt"></i></div>', $html);
+        $this->assertStringNotContainsString('<h4>HP/WA</h4>', $html);
         $this->assertStringNotContainsString('aria-label="HP/WA SMK Al-Madani Garut"', $html);
-        $this->assertDoesNotMatchRegularExpression(
-            '/<div class="sosmed-icon"><i class="fab fa-whatsapp"><\/i><\/div>\s*<h4>HP\/WA<\/h4>/',
-            $html
-        );
+        $this->assertStringNotContainsString('aria-label="Telepon/WA SMK Al-Madani Garut"', $html);
+        $this->assertStringNotContainsString('href="tel:082216608244"', $html);
+        // Nomor HP/WA tetap tersedia di kartu Telepon dan footer.
+        $this->assertStringContainsString('wa.me/6282216608244', $html);
+        $this->assertStringContainsString('0822-1660-8244', $html);
     }
 
     public function test_contact_page_shows_all_phone_and_whatsapp_numbers(): void

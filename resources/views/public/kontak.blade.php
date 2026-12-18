@@ -197,16 +197,6 @@
                     <h4>WhatsApp</h4>
                     <p>{{ $site['phone_alt'] }}</p>
                 </a>
-                <a
-                    href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone_hp']) }}"
-                    class="sosmed-card reveal"
-                    style="--brand: #1a1a4b"
-                    aria-label="Telepon/WA {{ $site['name'] }}"
-                >
-                    <div class="sosmed-icon"><i class="fas fa-phone-alt"></i></div>
-                    <h4>HP/WA</h4>
-                    <p>{{ $site['phone_hp'] }}</p>
-                </a>
             </div>
         </div>
     </section>
