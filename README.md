@@ -33,7 +33,7 @@ Semua tautan sosial, alamat, telepon, dan WhatsApp diatur di **`config/site.php`
 'socials' => [
     'facebook'  => 'https://www.facebook.com/1621897138058732',
     'instagram' => 'https://www.instagram.com/smkalmadanigarut',
-    'tiktok'    => 'https://www.tiktok.com/@smkalmadanigarut',
+    'tiktok'    => 'https://www.tiktok.com/@madanigrt_',
     'youtube'   => 'https://www.youtube.com/@smkalmadanigarut5175',
 ],
 ```
@@ -47,13 +47,13 @@ Status tautan saat ini:
 | Instagram | `instagram.com/smkalmadanigarut` | aktif |
 | YouTube | `youtube.com/@smkalmadanigarut5175` | aktif |
 | Facebook | `facebook.com/1621897138058732` | halaman lama — mohon dicek |
-| TikTok | `tiktok.com/@smkalmadanigarut` | aktif - mohon dicek |
+| TikTok | `tiktok.com/@madanigrt_` | aktif |
 
 ## Yang Perlu Dilengkapi Sebelum Go-Live
 
 1. Ganti password 5 akun demo dan hapus akun yang tidak dipakai.
 2. Ganti data contoh (statistik, berita, galeri, guru) dengan data asli sekolah.
-3. Cek URL TikTok (`tiktok.com/@smkalmadanigarut`) dan Facebook di `config/site.php`.
+3. Cek URL Facebook (`facebook.com/1621897138058732`) di `config/site.php`.
 4. Set `APP_URL`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_FORCE_HTTPS=true` di `.env` hosting.
 5. Aktifkan HTTPS, lalu daftarkan website di **Google Search Console** (verifikasi domain) dan submit `https://domain/sitemap.xml`.
 6. Opsional: pasang Google Analytics/Matomo bila ingin statistik pengunjung — saat ini belum ada tracking apa pun.

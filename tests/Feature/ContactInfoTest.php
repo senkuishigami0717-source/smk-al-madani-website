@@ -29,6 +29,17 @@ class ContactInfoTest extends TestCase
             ->assertDontSee('BERKARAKTER, KUAT DAN CERDAS');
     }
 
+    public function test_homepage_and_contact_page_link_to_the_official_tiktok_account(): void
+    {
+        foreach ([route('home'), route('kontak')] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('https://www.tiktok.com/@madanigrt_', false)
+                ->assertSee('@madanigrt_')
+                ->assertDontSee('tiktok.com/@smkalmadanigarut', false);
+        }
+    }
+
     public function test_contact_page_shows_all_phone_and_whatsapp_numbers(): void
     {
         $this->get(route('kontak'))
