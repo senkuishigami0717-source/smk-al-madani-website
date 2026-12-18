@@ -198,14 +198,12 @@
                     <p>{{ $site['phone_alt'] }}</p>
                 </a>
                 <a
-                    href="https://wa.me/{{ $site['whatsapp_hp'] }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="tel:{{ preg_replace('/[^0-9+]/', '', $site['phone_hp']) }}"
                     class="sosmed-card reveal"
-                    style="--brand: #25d366"
-                    aria-label="HP/WA {{ $site['name'] }}"
+                    style="--brand: #1a1a4b"
+                    aria-label="Telepon/WA {{ $site['name'] }}"
                 >
-                    <div class="sosmed-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="sosmed-icon"><i class="fas fa-phone-alt"></i></div>
                     <h4>HP/WA</h4>
                     <p>{{ $site['phone_hp'] }}</p>
                 </a>

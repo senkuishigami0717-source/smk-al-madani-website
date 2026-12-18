@@ -40,6 +40,19 @@ class ContactInfoTest extends TestCase
         }
     }
 
+    public function test_second_hp_number_uses_phone_icon_card_instead_of_whatsapp_icon(): void
+    {
+        $html = (string) $this->get(route('kontak'))->assertOk()->getContent();
+
+        $this->assertStringContainsString('href="tel:082216608244"', $html);
+        $this->assertStringContainsString('<div class="sosmed-icon"><i class="fas fa-phone-alt"></i></div>', $html);
+        $this->assertStringNotContainsString('aria-label="HP/WA SMK Al-Madani Garut"', $html);
+        $this->assertDoesNotMatchRegularExpression(
+            '/<div class="sosmed-icon"><i class="fab fa-whatsapp"><\/i><\/div>\s*<h4>HP\/WA<\/h4>/',
+            $html
+        );
+    }
+
     public function test_contact_page_shows_all_phone_and_whatsapp_numbers(): void
     {
         $this->get(route('kontak'))
