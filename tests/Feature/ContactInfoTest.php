@@ -20,6 +20,15 @@ class ContactInfoTest extends TestCase
             ->assertDontSee('0911 311789');
     }
 
+    public function test_footer_shows_school_motto_instead_of_old_tagline(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('NPSN 69888462')
+            ->assertSee('BERKARYA, KERJA SAMA DAN RASA MEMILIKI')
+            ->assertDontSee('BERKARAKTER, KUAT DAN CERDAS');
+    }
+
     public function test_contact_page_shows_all_phone_and_whatsapp_numbers(): void
     {
         $this->get(route('kontak'))

@@ -60,6 +60,6 @@
         </div>
     </div>
     <div class="footer-bottom">
-        © {{ now()->year }} SMK AL-MADANI • NPSN 69888462 • BERKARAKTER, KUAT DAN CERDAS
+        © {{ now()->year }} SMK AL-MADANI • NPSN 69888462 • BERKARYA, KERJA SAMA DAN RASA MEMILIKI
     </div>
 </footer>
