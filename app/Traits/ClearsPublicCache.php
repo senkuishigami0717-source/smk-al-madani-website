@@ -18,6 +18,7 @@ trait ClearsPublicCache
             'home.statistik',
             'home.berita',
             'home.galeri',
+            'home.hero',
             'home.ekskul',
             'home.guru',
             'home.jurusan',

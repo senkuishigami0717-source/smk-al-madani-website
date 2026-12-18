@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\ImageService;
 use App\Traits\ClearsPublicCache;
 use App\Traits\HasSlug;
 use Illuminate\Database\Eloquent\Model;
@@ -186,6 +187,15 @@ class Ekskul extends Model
         }
 
         return asset($this->gambar);
+    }
+
+    /**
+     * Logo dengan latar gelap (mis. JPG berlatar hitam) ditampilkan sebagai
+     * kartu gelap agar tidak membentuk kotak hitam di dalam kartu putih.
+     */
+    public function getLogoGelapAttribute(): bool
+    {
+        return app(ImageService::class)->hasDarkBackground($this->gambar);
     }
 
     public function getKategoriSlugAttribute(): string

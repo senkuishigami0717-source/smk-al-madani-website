@@ -884,3 +884,41 @@
         }
     }
 }
+
+@layer components {
+    /* Hero beranda: titik slide dinamis (bisa lebih dari 3 foto) */
+    .hero-dots {
+        max-width: calc(100% - 32px);
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 6px;
+    }
+
+    button.dot {
+        border: 0;
+        padding: 0;
+        font: inherit;
+        appearance: none;
+        -webkit-appearance: none;
+        flex-shrink: 0;
+    }
+
+    .dot:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+    /* Logo ekskul berlatar gelap (mis. JPG berlatar hitam) tampil sebagai
+       kartu gelap agar tidak membentuk kotak hitam di dalam kartu putih. */
+    .jurusan-hero-logo.jurusan-hero-logo-dark,
+    .ekskul-icon.ekskul-icon-dark,
+    .ekskul-icon-full.ekskul-icon-full-dark {
+        background: #000;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .jurusan-hero-logo.jurusan-hero-logo-dark {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+}

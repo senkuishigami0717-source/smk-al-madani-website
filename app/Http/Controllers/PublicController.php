@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Berita;
 use App\Models\Ekskul;
+use App\Models\EkskulFoto;
 use App\Models\Galeri;
 use App\Models\Guru;
 use App\Models\Jurusan;
@@ -33,6 +34,32 @@ class PublicController extends Controller
             600,
             fn () => Galeri::query()->latest('id')->take(6)->get()
         );
+        $heroFotos = Cache::remember('home.hero', 600, function () {
+            $galeriFotos = Galeri::query()
+                ->latest('id')
+                ->get(['id', 'judul', 'gambar'])
+                ->map(fn (Galeri $item) => [
+                    'url' => $item->gambar_url,
+                    'caption' => $item->judul,
+                ]);
+
+            $ekskulFotos = EkskulFoto::query()
+                ->with('ekskul:id,nama')
+                ->latest('id')
+                ->get()
+                ->map(fn (EkskulFoto $foto) => [
+                    'url' => $foto->gambar_url,
+                    'caption' => filled($foto->keterangan)
+                        ? $foto->keterangan
+                        : 'Kegiatan '.($foto->ekskul?->nama ?: 'Ekstrakurikuler'),
+                ]);
+
+            return $galeriFotos
+                ->concat($ekskulFotos)
+                ->unique('url')
+                ->values()
+                ->all();
+        });
         $ekskul = Cache::remember(
             'home.ekskul',
             600,
@@ -55,7 +82,7 @@ class PublicController extends Controller
         );
         $tentang = Cache::remember('tentang.content', 600, fn () => Tentang::current());
 
-        return view('public.home', compact('statistik', 'berita', 'galeri', 'ekskul', 'guru', 'jurusan', 'testimoni', 'tentang'));
+        return view('public.home', compact('statistik', 'berita', 'galeri', 'heroFotos', 'ekskul', 'guru', 'jurusan', 'testimoni', 'tentang'));
     }
 
     public function tentang(): View

@@ -49,7 +49,7 @@
                         class="ekskul-card-full reveal"
                         data-kategori="{{ $item->kategori_slug }}"
                     >
-                        <div class="ekskul-icon-full">
+                        <div class="ekskul-icon-full {{ $item->logo_gelap ? 'ekskul-icon-full-dark' : '' }}">
                             <img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" loading="lazy" />
                         </div>
                         <div class="ekskul-info">

@@ -36,7 +36,7 @@
                     @forelse ($ekskul as $item)
                         @php($akun = $item->user)
                         <tr>
-                            <td><img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" class="table-icon" loading="lazy" /></td>
+                            <td><img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" class="table-icon {{ $item->logo_gelap ? 'table-icon-dark' : '' }}" loading="lazy" /></td>
                             <td>
                                 <strong>{{ $item->nama }}</strong>
                                 <div class="form-hint" style="margin-top: 2px">

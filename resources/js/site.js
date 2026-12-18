@@ -168,24 +168,34 @@ onReady(() => {
 
     // ---------- Hero slider ----------
     const hero = document.querySelector('.hero');
-    const dots = document.querySelectorAll('.hero-dots .dot');
-    const heroImages = ['images/hero-1.jpg', 'images/hero-2.jpg', 'images/hero-3.jpg'];
+    const heroDots = Array.from(document.querySelectorAll('.hero-dots .dot'));
+    const fallbackHeroImages = ['images/hero-1.jpg', 'images/hero-2.jpg', 'images/hero-3.jpg'];
+    const heroImages = heroDots.map((dot) => dot.dataset.bg).filter(Boolean);
+    const slides = heroImages.length > 0 ? heroImages : fallbackHeroImages;
     let currentSlide = 0;
 
-    if (hero && dots.length > 0) {
-        hero.style.backgroundImage = `url('${heroImages[0]}')`;
-
+    if (hero && heroDots.length > 0) {
         const showSlide = (index) => {
-            hero.style.backgroundImage = `url('${heroImages[index]}')`;
-            dots.forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === index));
+            hero.style.backgroundImage = `url("${slides[index]}")`;
+            heroDots.forEach((dot, dotIndex) => {
+                const isActive = dotIndex === index;
+                dot.classList.toggle('active', isActive);
+                if (isActive) {
+                    dot.setAttribute('aria-current', 'true');
+                } else {
+                    dot.removeAttribute('aria-current');
+                }
+            });
         };
 
+        showSlide(0);
+
         setInterval(() => {
-            currentSlide = (currentSlide + 1) % heroImages.length;
+            currentSlide = (currentSlide + 1) % slides.length;
             showSlide(currentSlide);
         }, 6000);
 
-        dots.forEach((dot, index) => dot.addEventListener('click', () => {
+        heroDots.forEach((dot, index) => dot.addEventListener('click', () => {
             currentSlide = index;
             showSlide(index);
         }));

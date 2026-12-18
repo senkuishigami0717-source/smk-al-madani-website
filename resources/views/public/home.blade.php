@@ -19,8 +19,22 @@
 @endsection
 
 @section('content')
+    @php
+        $heroSlides = ! empty($heroFotos)
+            ? $heroFotos
+            : [
+                ['url' => asset('images/hero-1.jpg'), 'caption' => 'Kegiatan SMK Al-Madani Garut'],
+                ['url' => asset('images/hero-2.jpg'), 'caption' => 'Kegiatan SMK Al-Madani Garut'],
+                ['url' => asset('images/hero-3.jpg'), 'caption' => 'Kegiatan SMK Al-Madani Garut'],
+            ];
+    @endphp
+
+    @push('head')
+        <link rel="preload" as="image" href="{{ $heroSlides[0]['url'] }}" />
+    @endpush
+
     <!-- HERO -->
-    <section class="hero" id="beranda">
+    <section class="hero" id="beranda" style="background-image: url('{{ $heroSlides[0]['url'] }}')">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <p class="hero-sub">SELAMAT DATANG DI</p>
@@ -29,9 +43,15 @@
             <a href="#layanan" class="hero-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></a>
         </div>
         <div class="hero-dots">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
+            @foreach ($heroSlides as $index => $slide)
+                <button
+                    type="button"
+                    class="dot {{ $index === 0 ? 'active' : '' }}"
+                    data-bg="{{ $slide['url'] }}"
+                    aria-label="Tampilkan foto {{ $index + 1 }}: {{ $slide['caption'] ?: 'Kegiatan SMK Al-Madani Garut' }}"
+                    @if ($index === 0) aria-current="true" @endif
+                ></button>
+            @endforeach
         </div>
     </section>
 
@@ -156,7 +176,7 @@
         <div class="ekskul-grid" id="ekskulGridHome">
             @foreach ($ekskul as $item)
                 <div class="ekskul-card reveal">
-                    <div class="ekskul-icon"><img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" loading="lazy" decoding="async" /></div>
+                    <div class="ekskul-icon {{ $item->logo_gelap ? 'ekskul-icon-dark' : '' }}"><img src="{{ $item->gambar_url }}" alt="{{ $item->nama }}" loading="lazy" decoding="async" /></div>
                     <div>
                         <h4>{{ $item->nama }}</h4>
                         <p>{{ $item->kategori }}</p>

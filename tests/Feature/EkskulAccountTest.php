@@ -308,6 +308,75 @@ class EkskulAccountTest extends TestCase
         $this->assertFalse(Route::has('admin.ekskul.update'));
     }
 
+    public function test_dark_background_logo_uses_dark_logo_card(): void
+    {
+        $ekskul = Ekskul::query()->create([
+            'nama' => 'Paskibra',
+            'kategori' => 'Organisasi',
+            'deskripsi' => 'Pasukan pengibar bendera.',
+        ]);
+        $user = $this->user('ekskul', 'paskibra@example.test', $ekskul->id);
+
+        $payload = [
+            'nama' => 'Paskibra',
+            'kategori' => 'Organisasi',
+            'deskripsi' => 'Pasukan pengibar bendera.',
+            'status_pendaftaran' => 'Buka Pendaftaran',
+        ];
+
+        $this->actingAs($user)->put(route('ekskul.profil.update'), [
+            ...$payload,
+            'gambar_file' => $this->logoUpload('paskibra-hitam.jpg', 0, 0, 0),
+        ])->assertRedirect(route('ekskul.profil.edit'))->assertSessionHasNoErrors();
+
+        $ekskul->refresh();
+        $this->assertStringStartsWith('uploads/ekskul/', $ekskul->gambar);
+        $this->assertTrue($ekskul->logo_gelap);
+
+        $this->get(route('ekskul.show', $ekskul->slug))
+            ->assertOk()
+            ->assertSee('jurusan-hero-logo jurusan-hero-logo-dark', false);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('ekskul-icon ekskul-icon-dark', false);
+
+        $pathLama = $ekskul->gambar;
+        @unlink(public_path($pathLama));
+
+        $this->actingAs($user)->put(route('ekskul.profil.update'), [
+            ...$payload,
+            'gambar_file' => $this->logoUpload('paskibra-putih.jpg', 255, 255, 255),
+        ])->assertRedirect(route('ekskul.profil.edit'))->assertSessionHasNoErrors();
+
+        $ekskul->refresh();
+        $this->assertStringStartsWith('uploads/ekskul/', $ekskul->gambar);
+        $this->assertNotSame($pathLama, $ekskul->gambar);
+        $this->assertFalse($ekskul->logo_gelap);
+
+        $this->get(route('ekskul.show', $ekskul->slug))
+            ->assertOk()
+            ->assertDontSee('jurusan-hero-logo-dark', false);
+
+        @unlink(public_path($ekskul->gambar));
+    }
+
+    private function logoUpload(string $name, int $red, int $green, int $blue): UploadedFile
+    {
+        $path = tempnam(sys_get_temp_dir(), 'logo').'.jpg';
+        $image = imagecreatetruecolor(200, 200);
+        $background = imagecolorallocate($image, $red, $green, $blue);
+        imagefilledrectangle($image, 0, 0, 199, 199, $background);
+        $foreground = $red > 128
+            ? imagecolorallocate($image, 30, 58, 138)
+            : imagecolorallocate($image, 249, 115, 22);
+        imagefilledellipse($image, 100, 100, 120, 120, $foreground);
+        imagejpeg($image, $path, 90);
+        imagedestroy($image);
+
+        return new UploadedFile($path, $name, 'image/jpeg', null, true);
+    }
+
     private function user(string $role, string $email, ?int $ekskulId = null): User
     {
         return User::query()->create([

@@ -25,7 +25,7 @@
     >
         <div class="jurusan-hero-overlay"></div>
         <div class="jurusan-hero-content">
-            <div class="jurusan-hero-logo" id="ekskulHeroLogo">
+            <div class="jurusan-hero-logo {{ $ekskul->logo_gelap ? 'jurusan-hero-logo-dark' : '' }}" id="ekskulHeroLogo">
                 <img src="{{ $ekskul->gambar_url }}" alt="Logo {{ $ekskul->nama }}" />
             </div>
             <span class="jurusan-hero-badge">EKSTRAKURIKULER</span>

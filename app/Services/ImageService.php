@@ -3,10 +3,111 @@
 namespace App\Services;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class ImageService
 {
+    /**
+     * Cache hasil deteksi latar gelap per request agar tidak membaca file berulang.
+     *
+     * @var array<string, bool>
+     */
+    private static array $darkBackgroundMemo = [];
+
+    /**
+     * Deteksi apakah gambar berlatar gelap polos (mis. logo JPG berlatar hitam).
+     */
+    public function hasDarkBackground(?string $path): bool
+    {
+        if (blank($path) || ! Str::startsWith($path, 'uploads/')) {
+            return false;
+        }
+
+        $fullPath = public_path($path);
+
+        if (! is_file($fullPath)) {
+            return false;
+        }
+
+        $memoKey = $path.'|'.(@filemtime($fullPath) ?: 0);
+
+        if (array_key_exists($memoKey, self::$darkBackgroundMemo)) {
+            return self::$darkBackgroundMemo[$memoKey];
+        }
+
+        $result = Cache::remember(
+            'ekskul.logo.gelap.'.md5($memoKey),
+            86400,
+            fn () => $this->detectDarkBackground($fullPath)
+        );
+
+        return self::$darkBackgroundMemo[$memoKey] = (bool) $result;
+    }
+
+    private function detectDarkBackground(string $fullPath): bool
+    {
+        $contents = @file_get_contents($fullPath);
+
+        if ($contents === false) {
+            return false;
+        }
+
+        $image = @imagecreatefromstring($contents);
+
+        if ($image === false) {
+            return false;
+        }
+
+        if (! imageistruecolor($image)) {
+            imagepalettetotruecolor($image);
+        }
+
+        $width = imagesx($image);
+        $height = imagesy($image);
+
+        if ($width < 8 || $height < 8) {
+            imagedestroy($image);
+
+            return false;
+        }
+
+        $total = 0;
+        $dark = 0;
+
+        $sample = function (int $x, int $y) use ($image, &$total, &$dark): void {
+            $color = imagecolorat($image, $x, $y);
+            $alpha = ($color >> 24) & 0x7F;
+            $total++;
+
+            if ($alpha >= 64) {
+                return;
+            }
+
+            $red = ($color >> 16) & 0xFF;
+            $green = ($color >> 8) & 0xFF;
+            $blue = $color & 0xFF;
+
+            if (max($red, $green, $blue) <= 55) {
+                $dark++;
+            }
+        };
+
+        for ($x = 0; $x < $width; $x++) {
+            $sample($x, 0);
+            $sample($x, $height - 1);
+        }
+
+        for ($y = 1; $y < $height - 1; $y++) {
+            $sample(0, $y);
+            $sample($width - 1, $y);
+        }
+
+        imagedestroy($image);
+
+        return $total > 0 && ($dark / $total) >= 0.85;
+    }
+
     /**
      * Store an uploaded image in public/uploads, resizing and compressing it.
      */

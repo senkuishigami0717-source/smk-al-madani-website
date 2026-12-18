@@ -52,7 +52,7 @@
                     </a>
                 </div>
                 <div class="ekskul-photo-row">
-                    <div class="ekskul-photo">
+                    <div class="ekskul-photo {{ $ekskul->logo_gelap ? 'ekskul-photo-dark' : '' }}">
                         <img src="{{ $ekskul->gambar_url }}" alt="{{ $ekskul->nama }}" />
                     </div>
                     <div style="flex: 1 1 220px; min-width: 0">

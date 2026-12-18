@@ -1341,3 +1341,18 @@
         color: #1e3a8a;
     }
 }
+
+@layer components {
+    /* Logo ekskul berlatar gelap pada preview panel & tabel admin */
+    .ekskul-photo.ekskul-photo-dark {
+        background: #000;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .admin-table td img.table-icon.table-icon-dark {
+        background: #000;
+        padding: 0;
+        object-fit: contain;
+    }
+}

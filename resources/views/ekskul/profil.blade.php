@@ -14,14 +14,14 @@
             @method('PUT')
 
             <div class="ekskul-photo-row">
-                <div class="ekskul-photo">
+                <div class="ekskul-photo {{ $ekskul->logo_gelap ? 'ekskul-photo-dark' : '' }}">
                     <img src="{{ $ekskul->gambar_url }}" alt="{{ $ekskul->nama }}" />
                 </div>
                 <div class="profile-photo-field">
                     <div class="admin-form-group" style="margin-bottom: 0">
                         <label for="ekskulGambarFile">Ganti Foto / Logo Ekskul</label>
                         <input type="file" id="ekskulGambarFile" name="gambar_file" accept="image/jpeg,image/png,image/webp" data-preview="ekskulGambarPreview" />
-                        <span class="form-hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB dan otomatis dikompres. Foto ini tampil sebagai logo di banner halaman ekskul. Biarkan kosong jika tidak ingin mengganti foto.</span>
+                        <span class="form-hint">Format JPG, PNG, atau WEBP. Maksimal 5 MB dan otomatis dikompres. Foto ini tampil sebagai logo di banner halaman ekskul. Gunakan PNG transparan atau latar polos agar logo tampil rapi. Biarkan kosong jika tidak ingin mengganti foto.</span>
                     </div>
                     <div id="ekskulGambarPreview"></div>
                 </div>

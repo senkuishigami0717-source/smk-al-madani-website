@@ -39,7 +39,7 @@ Setelah website di-hosting, alamatnya menjadi domain resmi sekolah, misalnya `ht
 
 | Halaman | Isi |
 |---|---|
-| **Beranda** | Sambutan kepala sekolah, statistik sekolah, program keahlian, ekstrakurikuler, berita terbaru, galeri, testimoni alumni, dan profil guru & staf. |
+| **Beranda** | Sambutan kepala sekolah, statistik sekolah, program keahlian, ekstrakurikuler, berita terbaru, galeri, testimoni alumni, dan profil guru & staf. Banner atas (hero) bergiliran menampilkan foto yang diunggah di menu **Galeri** dan galeri foto ekskul. |
 | **Tentang** | Profil sekolah, visi & misi, sejarah singkat, fasilitas, dan struktur organisasi. |
 | **Berita** | Daftar berita dan pengumuman. Bisa dicari, lalu dibuka untuk membaca isi lengkap. |
 | **Galeri** | Foto-foto kegiatan sekolah. |
@@ -182,7 +182,7 @@ Guru tidak memakai menu ini, tetapi penting tahu ke mana harus mengajukan peruba
 | Menu admin | Untuk apa |
 |---|---|
 | **Kelola Berita** | Menambah, mengubah, menghapus berita dan pengumuman. |
-| **Kelola Galeri** | Mengunggah dan mengatur foto kegiatan. |
+| **Kelola Galeri** | Mengunggah dan mengatur foto kegiatan. Semua foto galeri otomatis ikut tampil bergiliran di banner atas (hero) beranda. |
 | **Akun Ekstrakurikuler** | Membuat ekskul baru beserta akun pengelolanya, membuat akun untuk ekskul yang sudah ada, serta mengatur email, password, dan status akun. Nama, kategori, deskripsi, dan foto ekskul diubah oleh pengelola lewat panel ekskul. |
 | **Program Keahlian** | Mengubah data jurusan, durasi, akreditasi, kuota, logo, dan foto. |
 | **Testimoni Alumni** | Menambah testimoni dan foto alumni. |
@@ -206,14 +206,14 @@ Di panel ekskul tersedia menu:
 | Menu | Untuk apa |
 |---|---|
 | **Dashboard** | Melihat ringkasan ekskul, jumlah foto galeri, status pendaftaran, dan checklist kelengkapan profil. |
-| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, serta foto/logo ekskul. Foto/logo tampil di banner halaman ekskul. |
-| **Galeri Foto** | Mengunggah foto kegiatan (bisa beberapa sekaligus), mengubah keterangan tiap foto, dan menghapus foto. Foto pertama otomatis menjadi latar banner, dan thumbnail foto tampil di banner halaman ekskul. |
+| **Profil Ekskul** | Mengubah nama, kategori, deskripsi, pembina, jadwal, status pendaftaran, link pendaftaran, kegiatan rutin, prestasi, manfaat, serta foto/logo ekskul. Foto/logo tampil di banner halaman ekskul. Logo berlatar gelap (mis. JPG berlatar hitam) otomatis tampil pada kartu gelap; gunakan PNG transparan atau latar polos agar logo tampil paling rapi. |
+| **Galeri Foto** | Mengunggah foto kegiatan (bisa beberapa sekaligus), mengubah keterangan tiap foto, dan menghapus foto. Foto pertama otomatis menjadi latar banner, dan thumbnail foto tampil di banner halaman ekskul. Semua foto galeri ekskul juga ikut bergiliran di banner atas (hero) beranda. |
 | **Profil Saya** | Mengubah nama akun, email, foto profil, dan password. |
 | **Lihat Website** | Membuka halaman publik di tab baru tanpa logout. |
 
 **Ketentuan teks daftar di Profil Ekskul:** isian Kegiatan Rutin, Prestasi, dan Manfaat ditulis satu poin per baris. Jika dikosongkan, halaman publik memakai daftar bawaan (contoh: "Latihan rutin mingguan").
 
-**Ketentuan Galeri Foto:** format JPG, PNG, atau WEBP, maksimal 5 MB per foto (otomatis dikompres), maksimal 10 foto sekali unggah, dan total 40 foto per ekskul. Foto yang diunggah tampil di bagian **Galeri Kegiatan** halaman publik `/ekskul/{nama}` dengan lightbox. Foto galeri pertama otomatis menjadi latar banner, dan hingga 4 thumbnail foto tampil di banner agar halaman ekskul langsung terlihat hidup.
+**Ketentuan Galeri Foto:** format JPG, PNG, atau WEBP, maksimal 5 MB per foto (otomatis dikompres), maksimal 10 foto sekali unggah, dan total 40 foto per ekskul. Foto yang diunggah tampil di bagian **Galeri Kegiatan** halaman publik `/ekskul/{nama}` dengan lightbox. Foto galeri pertama otomatis menjadi latar banner, dan hingga 4 thumbnail foto tampil di banner agar halaman ekskul langsung terlihat hidup. Semua foto galeri ekskul juga otomatis ikut bergiliran di banner atas (hero) beranda bersama foto dari menu Galeri admin.
 
 **Tombol tampilkan password:** di semua kolom password (login, profil, dan panel admin) tersedia ikon mata untuk menampilkan atau menyembunyikan password yang sedang diketik.
 
